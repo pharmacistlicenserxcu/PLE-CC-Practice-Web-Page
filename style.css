@@ -72,7 +72,7 @@
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.07);
   --shadow-lg: 0 20px 48px rgba(0,0,0,0.10);
-  --shadow-glow: 0 0 20px rgba(14, 116, 144, 0.15);
+  --shadow-glow: 0 1px 3px rgba(28, 35, 32, 0.08);
 
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -81,7 +81,7 @@
   --radius-full: 9999px;
   --radius: 12px;
 
-  --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --transition: color 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1);
 
   --font-title: 'Bai Jamjuree', sans-serif;
   --font-body: 'Bai Jamjuree', sans-serif;
@@ -409,7 +409,7 @@ body.is-fullscreen {
 
 .hero-title {
   font-size: clamp(1.8rem, 4vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 600;
   color: #ffffff;
   margin-bottom: 0.85rem;
   font-family: var(--font-title);
@@ -771,9 +771,9 @@ body.is-fullscreen {
   gap: 1rem;
 }
 
-.card-clinic  .card-header-band { background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%); }
-.card-product .card-header-band { background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%); }
-.card-sap     .card-header-band { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+.card-clinic  .card-header-band { background: #0E7490; }
+.card-product .card-header-band { background: #6D28D9; }
+.card-sap     .card-header-band { background: #B45309; }
 
 .card-icon {
   width: 3rem;
@@ -953,20 +953,20 @@ body.is-fullscreen {
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--clinic) 100%);
-  opacity: 0.85;
-  transition: opacity 0.2s ease, height 0.2s ease;
+  height: 3px;
+  background: var(--primary);
+  opacity: 0.9;
+  transition: opacity 0.16s ease;
 }
 
-.case-card.case-cat-clinic::before  { background: linear-gradient(90deg, #0E7490 0%, #06B6D4 100%); }
-.case-card.case-cat-product::before { background: linear-gradient(90deg, #6D28D9 0%, #8B5CF6 100%); }
-.case-card.case-cat-sap::before     { background: linear-gradient(90deg, #B45309 0%, #F59E0B 100%); }
+.case-card.case-cat-clinic::before  { background: #0E7490; }
+.case-card.case-cat-product::before { background: #6D28D9; }
+.case-card.case-cat-sap::before     { background: #B45309; }
 
 .case-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(14, 116, 144, 0.35);
-  box-shadow: 0 12px 28px -6px rgba(14, 116, 144, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+  border-color: var(--border-dark);
+  box-shadow: 0 8px 20px -4px rgba(28, 35, 32, 0.08), 0 2px 6px -1px rgba(28, 35, 32, 0.04);
 }
 
 .case-card:hover::before {
@@ -3749,12 +3749,12 @@ body.dark-mode .btn-mobile-filter-toggle.drawer-open {
 
 .filter-group-label {
   font-family: var(--font-title);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  margin-bottom: -0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  margin-bottom: -0.25rem;
   display: block;
 }
 
@@ -8334,18 +8334,18 @@ hr.case-divider,
    Recommended Presets Filter & Admin Preset Manager Modal
    ────────────────────────────────────────────────────────────────────────── */
 .btn-admin-gear {
-  background: rgba(15, 23, 42, 0.05);
-  border: 1px solid var(--border, #e2e8f0);
-  color: var(--text-secondary, #475569);
+  background: rgba(28, 35, 32, 0.04);
+  border: 1px solid var(--border, #e4e2da);
+  color: var(--text-secondary, #555c54);
   border-radius: 6px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 .btn-admin-gear:hover {
   background: var(--primary, #0e7490);
@@ -8354,11 +8354,23 @@ hr.case-divider,
 }
 
 .preset-featured-badge {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #ffffff;
-  font-weight: 700;
-  border: none;
-  box-shadow: 0 1px 4px rgba(217, 119, 6, 0.3);
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 600;
+  border: 1px solid #FDE68A;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.case-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.case-card-id {
+  font-variant-numeric: tabular-nums;
 }
 
 .admin-preset-layout {

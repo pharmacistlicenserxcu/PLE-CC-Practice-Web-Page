@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.6 (StationDocViewer attachment selector converted to Dropdown)
+ * Version: ple-cc2-ospe-v1.7.7 (Unslop UI Polish: solid clinical surfaces, unified SVG line icons, refined typography & motion)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.6';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.7';
 const ASSETS = [
   './',
   './index.html',

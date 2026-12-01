@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.7 (Unslop UI Polish: solid clinical surfaces, unified SVG line icons, refined typography & motion)
+ * Version: ple-cc2-ospe-v1.7.8 (Temporarily hide 3D OSPE entry buttons while under development)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.7';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.8';
 const ASSETS = [
   './',
   './index.html',

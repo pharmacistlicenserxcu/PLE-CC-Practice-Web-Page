@@ -2405,9 +2405,8 @@ function renderCaseList() {
         ${sourceBadge}
         ${durationBadge}
       </div>
-      <div class="case-card-meta" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div class="case-card-meta">
         <span>ผู้เขียน: ${escapeHtml(isProtected ? "🔒 สงวนสิทธิ์" : (c.author || 'ไม่ระบุ'))}</span>
-        <a href="compounding-lab-3d.html?caseId=${encodeURIComponent(c.caseId)}" target="_blank" onclick="event.stopPropagation()" style="background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;">🏥 3D OSPE (ทดลองใช้)</a>
       </div>
     `;
     

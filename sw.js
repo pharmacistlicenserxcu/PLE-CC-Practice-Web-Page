@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.8 (Temporarily hide 3D OSPE entry buttons while under development)
+ * Version: ple-cc2-ospe-v1.7.9 (Fix ReferenceError bgGrad in case-viewer.html)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.8';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.9';
 const ASSETS = [
   './',
   './index.html',

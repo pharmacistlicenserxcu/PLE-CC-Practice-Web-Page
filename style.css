@@ -1388,6 +1388,60 @@ ol.ordered-list li,
   font-weight: 700 !important;
 }
 
+/* Partial-score Subset Items (Amber/Yellow Frame: 0 < score < parentScore) */
+.checklist-item.is-subset.is-partial-subset {
+  border: 1.5px solid #F59E0B;
+  background-color: #FFFBEB;
+  box-shadow: inset 3px 0 0 #F59E0B;
+}
+
+.checklist-item.is-subset.is-partial-subset:hover {
+  border-color: #D97706;
+  background-color: #FEF3C7;
+  box-shadow: inset 3.5px 0 0 #D97706;
+}
+
+.checklist-item.is-subset.is-partial-subset.checked {
+  border-color: #D97706;
+  background-color: rgba(245, 158, 11, 0.14);
+  box-shadow: inset 3.5px 0 0 #D97706;
+}
+
+.checklist-item.is-subset.is-partial-subset.checked .checkbox-custom {
+  background-color: #D97706 !important;
+  border-color: #D97706 !important;
+}
+
+.checklist-item.is-subset.is-partial-subset .checklist-item-score:not(.zero-score) {
+  color: #B45309;
+  background-color: #FEF3C7;
+  border: 1px solid #FDE68A;
+}
+
+/* Zero-score Subset Items (Red Frame: score <= 0) */
+.checklist-item.is-subset.is-zero-subset {
+  border: 1.5px solid #EF4444;
+  background-color: #FEF2F2;
+  box-shadow: inset 3px 0 0 #EF4444;
+}
+
+.checklist-item.is-subset.is-zero-subset:hover {
+  border-color: #DC2626;
+  background-color: #FEE2E2;
+  box-shadow: inset 3.5px 0 0 #DC2626;
+}
+
+.checklist-item.is-subset.is-zero-subset.checked {
+  border-color: #DC2626;
+  background-color: rgba(239, 68, 68, 0.12);
+  box-shadow: inset 3.5px 0 0 #DC2626;
+}
+
+.checklist-item.is-subset.is-zero-subset.checked .checkbox-custom {
+  background-color: #DC2626 !important;
+  border-color: #DC2626 !important;
+}
+
 /* Descriptive Sub-details (Nested Bullets within Checklist Items) */
 .checklist-sub-details {
   margin: 0.4rem 0 0.1rem 1.25rem !important;

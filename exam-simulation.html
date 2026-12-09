@@ -10531,13 +10531,18 @@
         let currentParentItem = null;
         let currentSubsets = [];
         const itemSubsetTypeMap = new Map();
+        const itemParentScoreMap = new Map();
 
         for (let i = 0; i < groups[groupName].length; i++) {
           const it = groups[groupName][i];
           if (!it.isSubset) {
             if (currentParentItem && currentSubsets.length > 0) {
               const gType = typeof getSubsetGroupType === 'function' ? getSubsetGroupType(currentParentItem, currentSubsets) : 'additive';
-              currentSubsets.forEach(sub => itemSubsetTypeMap.set(sub, gType));
+              const pScore = parseFloat(currentParentItem.score);
+              currentSubsets.forEach(sub => {
+                itemSubsetTypeMap.set(sub, gType);
+                if (!isNaN(pScore)) itemParentScoreMap.set(sub, pScore);
+              });
             }
             currentParentItem = it;
             currentSubsets = [];
@@ -10547,7 +10552,11 @@
         }
         if (currentParentItem && currentSubsets.length > 0) {
           const gType = typeof getSubsetGroupType === 'function' ? getSubsetGroupType(currentParentItem, currentSubsets) : 'additive';
-          currentSubsets.forEach(sub => itemSubsetTypeMap.set(sub, gType));
+          const pScore = parseFloat(currentParentItem.score);
+          currentSubsets.forEach(sub => {
+            itemSubsetTypeMap.set(sub, gType);
+            if (!isNaN(pScore)) itemParentScoreMap.set(sub, pScore);
+          });
         }
 
         groups[groupName].forEach((item, itemIdx) => {
@@ -10556,8 +10565,13 @@
           const imgHtml = getExamChecklistItemImage(item, globalIdx, c);
           const isSubset = !!item.isSubset;
           const subType = isSubset ? (itemSubsetTypeMap.get(item) || 'additive') : '';
+          const parentScore = isSubset ? itemParentScoreMap.get(item) : undefined;
+          const itemScoreNum = parseFloat(item.score);
+          const isZeroSubset = isSubset && !isNaN(itemScoreNum) && itemScoreNum <= 0;
+          const isPartialSubset = isSubset && !isZeroSubset && parentScore !== undefined && !isNaN(itemScoreNum) && itemScoreNum > 0 && itemScoreNum < parentScore;
+          const subsetTierClass = isZeroSubset ? ' is-zero-subset' : (isPartialSubset ? ' is-partial-subset' : '');
           const el = document.createElement('div');
-          el.className = `checklist-item ${isChecked ? 'checked' : ''} ${isSubset ? ('is-subset is-' + subType) : ''}`;
+          el.className = `checklist-item ${isChecked ? 'checked' : ''} ${isSubset ? ('is-subset is-' + subType + subsetTierClass) : ''}`;
           el.setAttribute('data-id', item.id);
           el.setAttribute('data-score', item.score);
           const rawItemText = item.text || '';

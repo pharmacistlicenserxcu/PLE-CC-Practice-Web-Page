@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.9 (Fix ReferenceError bgGrad in case-viewer.html)
+ * Version: ple-cc2-ospe-v1.7.10 (Yellow frame for partial-score subsets, red frame for 0-score subsets)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.9';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.10';
 const ASSETS = [
   './',
   './index.html',

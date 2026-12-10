@@ -10082,7 +10082,18 @@
       // Load station attachments into StationDocViewer (Google Drive PDF / Docs / Images)
       if (typeof window.StationDocViewer !== 'undefined' && typeof window.StationDocViewer.loadCase === 'function') {
         try {
-          window.StationDocViewer.loadCase(c);
+          const stKey = (typeof getStationRevealsLocalKey === 'function') ? getStationRevealsLocalKey(st.stationNumber) : String(st.stationNumber);
+          const curRev = (SimState.stationReveals && SimState.stationReveals[stKey]) || { patientInfo: false, equipment: false, items: {} };
+          window.StationDocViewer.loadCase(c, {
+            access: {
+              isExaminer: (SimState.role === 'examiner'),
+              unlockedSections: {
+                patient: Boolean(curRev.patientInfo),
+                equipment: Boolean(curRev.equipment)
+              },
+              unlockedItems: (curRev && curRev.items) || {}
+            }
+          });
         } catch (docErr) {
           console.warn('StationDocViewer loadCase error in exam simulation:', docErr);
         }
@@ -11587,7 +11598,18 @@
       // Load reviewed station attachments into StationDocViewer
       if (typeof window.StationDocViewer !== 'undefined' && typeof window.StationDocViewer.loadCase === 'function') {
         try {
-          window.StationDocViewer.loadCase(c);
+          const stKey = (typeof getStationRevealsLocalKey === 'function') ? getStationRevealsLocalKey(st.stationNumber) : String(st.stationNumber);
+          const curRev = (SimState.stationReveals && SimState.stationReveals[stKey]) || { patientInfo: false, equipment: false, items: {} };
+          window.StationDocViewer.loadCase(c, {
+            access: {
+              isExaminer: (SimState.role === 'examiner'),
+              unlockedSections: {
+                patient: Boolean(curRev.patientInfo),
+                equipment: Boolean(curRev.equipment)
+              },
+              unlockedItems: (curRev && curRev.items) || {}
+            }
+          });
         } catch (docErr) {
           console.warn('StationDocViewer loadCase error in exam review:', docErr);
         }
@@ -12124,6 +12146,18 @@
           exControlPanel.style.display = 'none';
           exControlList.innerHTML = '';
         }
+      }
+
+      // Sync StationDocViewer gated attachment visibility with current role & reveal state
+      if (typeof window.StationDocViewer !== 'undefined' && typeof window.StationDocViewer.setGatedAccess === 'function') {
+        window.StationDocViewer.setGatedAccess({
+          isExaminer: isExaminerRole,
+          unlockedSections: {
+            patient: Boolean(rev.patientInfo),
+            equipment: Boolean(rev.equipment)
+          },
+          unlockedItems: revItems
+        });
       }
     }
     window.applyStationGatedVisibility = applyStationGatedVisibility;

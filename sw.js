@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.10 (Yellow frame for partial-score subsets, red frame for 0-score subsets)
+ * Version: ple-cc2-ospe-v1.7.11 (Hide gated examiner-only attachments from StationDocViewer until released)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.10';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.11';
 const ASSETS = [
   './',
   './index.html',

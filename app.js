@@ -4901,7 +4901,13 @@ const StationDocViewer = (function() {
 
   // Internal state
   let _activeCase = null;
+  let _allAttachments = [];
   let _attachments = [];
+  let _accessState = {
+    isExaminer: false,
+    unlockedSections: { patient: false, equipment: false },
+    unlockedItems: {}
+  };
   let _currentIndex = 0;
   let _isOpen = false;
   let _isExpanded = false;
@@ -4971,9 +4977,16 @@ const StationDocViewer = (function() {
     const attachments = [];
     const seenUrls = new Set();
 
+    const eqGated = (typeof isEquipmentGated === 'function')
+      ? isEquipmentGated(caseObj)
+      : Boolean(caseObj.equipmentGated || (caseObj.equipmentHtml && /(?:สิ่งที่มีให้ในสถานี|สิ่งที่มีให้)\s*\(\s*ส่งโดยผู้ประเมิน\s*\)/.test(caseObj.equipmentHtml)));
+    const patGated = (typeof isPatientInfoGated === 'function')
+      ? isPatientInfoGated(caseObj)
+      : Boolean(caseObj.patientInfoGated || (caseObj.patientInfoHtml && /ข้อมูลผู้ป่วย\s*\(\s*ส่งโดยผู้ประเมิน\s*\)/.test(caseObj.patientInfoHtml)));
+
     const sections = [
-      { key: 'equipment', html: caseObj.equipmentHtml || '', gated: Boolean(caseObj.equipmentGated) },
-      { key: 'patient', html: caseObj.patientInfoHtml || '', gated: Boolean(caseObj.patientInfoGated) },
+      { key: 'equipment', html: caseObj.equipmentHtml || '', gated: eqGated },
+      { key: 'patient', html: caseObj.patientInfoHtml || '', gated: patGated },
       { key: 'scenario', html: caseObj.contentHtml || (caseObj.scenario ? `<p>${caseObj.scenario}</p>` : ''), gated: false }
     ];
 
@@ -4983,6 +4996,43 @@ const StationDocViewer = (function() {
       const tagRe = /(?:\[\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?([^\]]+)\]|\(\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?((?:[^()]|\([^()]*\))+)\))/i;
       const listRe = /(?:^|\n)\s*(\d+)[\.\)]\s*(?:เอกสารแนบ|เอกสารประกอบ|ภาพประกอบ|Attachment)\s*(?:[:：\-–—]\s*)?([^<\n\r]+)/i;
       const linkRe = /<a[^>]*href=["']([^"']*(?:drive\.google\.com|docs\.google\.com|\.pdf)[^"']*)["'][^>]*>(?:<[^>]+>)*([\s\S]*?)(?:<\/[^>]+>)*<\/a>/gi;
+
+      // Pre-build DOM and detect gated sub-items via prepareGatedSectionDom so ALL passes know exact gatedKey
+      const tempDiv = (typeof document !== 'undefined') ? document.createElement('div') : null;
+      const gatedUrlMap = new Map();
+      const registerGatedRef = (rawRef, gKey) => {
+        if (!rawRef || !gKey) return;
+        const trimmed = String(rawRef).trim();
+        gatedUrlMap.set(trimmed, gKey);
+        const dId = extractDriveId(trimmed);
+        if (dId) gatedUrlMap.set('drive:' + dId, gKey);
+      };
+      const lookupGatedKey = (rawRef) => {
+        if (!rawRef) return null;
+        const trimmed = String(rawRef).trim();
+        if (gatedUrlMap.has(trimmed)) return gatedUrlMap.get(trimmed);
+        const dId = extractDriveId(trimmed);
+        if (dId && gatedUrlMap.has('drive:' + dId)) return gatedUrlMap.get('drive:' + dId);
+        return null;
+      };
+
+      if (tempDiv) {
+        tempDiv.innerHTML = sec.html;
+        if (sec.key !== 'scenario' && typeof window !== 'undefined' && typeof window.prepareGatedSectionDom === 'function') {
+          window.prepareGatedSectionDom(tempDiv, sec.key);
+        }
+        const gatedSubEls = Array.from(tempDiv.querySelectorAll('.gated-sub-item'));
+        gatedSubEls.forEach((subEl, subIdx) => {
+          const gKey = subEl.getAttribute('data-gated-key') || (sec.key + '_item_' + subIdx);
+          subEl.querySelectorAll('a').forEach(a => registerGatedRef(a.getAttribute('href'), gKey));
+          subEl.querySelectorAll('img').forEach(img => registerGatedRef(img.getAttribute('src'), gKey));
+          const subText = subEl.textContent || '';
+          const subRawLinks = subText.matchAll(/https?:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|(?:document|spreadsheets|presentation)\/d\/)[a-zA-Z0-9_-]+[^\s"'>]*/gi);
+          for (const srm of subRawLinks) {
+            registerGatedRef(srm[0], gKey);
+          }
+        });
+      }
 
       // 1. Scan chunk-by-chunk split by [เอกสารแนบ or (เอกสารแนบ to isolate multiple attachments in the same paragraph
       const chunks = sec.html.split(/(?=[\[\(]\s*เอกสารแนบ)/i);
@@ -5022,7 +5072,8 @@ const StationDocViewer = (function() {
             title = chunkNum ? `เอกสารแนบ ${chunkNum}` : 'เอกสารแนบ';
           }
 
-          const isGated = Boolean(sec.gated);
+          const gatedKey = lookupGatedKey(href);
+          const isGated = Boolean(sec.gated || gatedKey);
           const previewUrl = driveId ? extractGoogleDrivePreviewUrl(href) : href;
           const cleanUrl = driveId ? extractCleanDriveViewUrl(href) : href;
 
@@ -5036,15 +5087,13 @@ const StationDocViewer = (function() {
             section: sec.key,
             isGated: isGated,
             isUnlocked: !isGated,
-            gatedKey: null
+            gatedKey: gatedKey
           });
         }
       });
 
       // 2. Fallback scan for any anchors not caught in attachment chunks
-      const tempDiv = (typeof document !== 'undefined') ? document.createElement('div') : null;
       if (tempDiv) {
-        tempDiv.innerHTML = sec.html;
         const anchors = Array.from(tempDiv.querySelectorAll('a'));
         anchors.forEach(a => {
           const href = (a.getAttribute('href') || '').trim();
@@ -5081,8 +5130,8 @@ const StationDocViewer = (function() {
           }
 
           const gatedParent = a.closest('.gated-sub-item');
-          const isGated = Boolean(sec.gated || gatedParent);
-          const gatedKey = gatedParent ? gatedParent.getAttribute('data-gated-key') : null;
+          const gatedKey = (gatedParent ? gatedParent.getAttribute('data-gated-key') : null) || lookupGatedKey(href);
+          const isGated = Boolean(sec.gated || gatedParent || gatedKey);
 
           const previewUrl = driveId ? extractGoogleDrivePreviewUrl(href) : href;
           const cleanUrl = driveId ? extractCleanDriveViewUrl(href) : href;
@@ -5100,77 +5149,79 @@ const StationDocViewer = (function() {
             gatedKey: gatedKey
           });
         });
-      }
 
-      // 2. Scan raw text Drive links not wrapped in <a>
-      const rawText = tempDiv.textContent || '';
-      const rawMatches = rawText.matchAll(/https?:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|(?:document|spreadsheets|presentation)\/d\/)[a-zA-Z0-9_-]+[^\s"'>]*/gi);
-      for (const rm of rawMatches) {
-        const rawUrl = rm[0].trim();
-        if (seenUrls.has(rawUrl)) continue;
-        seenUrls.add(rawUrl);
+        // 3. Scan raw text Drive links not wrapped in <a>
+        const rawText = tempDiv.textContent || '';
+        const rawMatches = rawText.matchAll(/https?:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|(?:document|spreadsheets|presentation)\/d\/)[a-zA-Z0-9_-]+[^\s"'>]*/gi);
+        for (const rm of rawMatches) {
+          const rawUrl = rm[0].trim();
+          if (seenUrls.has(rawUrl)) continue;
+          seenUrls.add(rawUrl);
 
-        const driveId = extractDriveId(rawUrl);
-        const idx = rawText.indexOf(rawUrl);
-        const beforeContext = rawText.substring(Math.max(0, idx - 140), idx);
-        const tagMatch = beforeContext.match(/\[\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?([^\]]+)?\]/i);
-        let num = null;
-        let title = '';
-        if (tagMatch) {
-          if (tagMatch[1]) num = parseInt(tagMatch[1], 10);
-          title = (tagMatch[2] || '').trim();
-        }
-
-        attachments.push({
-          id: 'att_' + attachments.length,
-          num: num,
-          title: title,
-          type: 'drive-pdf',
-          url: extractCleanDriveViewUrl(rawUrl),
-          previewUrl: extractGoogleDrivePreviewUrl(rawUrl),
-          section: sec.key,
-          isGated: sec.gated,
-          isUnlocked: !sec.gated,
-          gatedKey: null
-        });
-      }
-
-      // 3. Scan images
-      const imgs = Array.from(tempDiv.querySelectorAll('img'));
-      imgs.forEach((img, i) => {
-        const src = (img.getAttribute('src') || '').trim();
-        if (!src || src.startsWith('about:') || seenUrls.has(src)) return;
-        seenUrls.add(src);
-
-        let title = (img.getAttribute('title') || img.getAttribute('alt') || '').trim();
-        if (!title || title === 'รูปภาพประกอบเคส') {
-          const parentEl = img.closest('p, div, li');
-          const pText = parentEl ? (parentEl.textContent || '').trim() : '';
-          const tagMatch = pText.match(/\[\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?([^\]]+)?\]/i);
-          if (tagMatch && tagMatch[2]) {
-            title = tagMatch[2].trim();
-          } else {
-            title = `ภาพประกอบที่ ${i + 1}`;
+          const idx = rawText.indexOf(rawUrl);
+          const beforeContext = rawText.substring(Math.max(0, idx - 140), idx);
+          const tagMatch = beforeContext.match(/\[\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?([^\]]+)?\]/i);
+          let num = null;
+          let title = '';
+          if (tagMatch) {
+            if (tagMatch[1]) num = parseInt(tagMatch[1], 10);
+            title = (tagMatch[2] || '').trim();
           }
+
+          const gatedKey = lookupGatedKey(rawUrl);
+          const isGated = Boolean(sec.gated || gatedKey);
+
+          attachments.push({
+            id: 'att_' + attachments.length,
+            num: num,
+            title: title,
+            type: 'drive-pdf',
+            url: extractCleanDriveViewUrl(rawUrl),
+            previewUrl: extractGoogleDrivePreviewUrl(rawUrl),
+            section: sec.key,
+            isGated: isGated,
+            isUnlocked: !isGated,
+            gatedKey: gatedKey
+          });
         }
 
-        const gatedParent = img.closest('.gated-sub-item');
-        const isGated = Boolean(sec.gated || gatedParent);
-        const gatedKey = gatedParent ? gatedParent.getAttribute('data-gated-key') : null;
+        // 4. Scan images
+        const imgs = Array.from(tempDiv.querySelectorAll('img'));
+        imgs.forEach((img, i) => {
+          const src = (img.getAttribute('src') || '').trim();
+          if (!src || src.startsWith('about:') || seenUrls.has(src)) return;
+          seenUrls.add(src);
 
-        attachments.push({
-          id: 'att_' + attachments.length,
-          num: null,
-          title: title,
-          type: 'image',
-          url: src,
-          previewUrl: src,
-          section: sec.key,
-          isGated: isGated,
-          isUnlocked: !isGated,
-          gatedKey: gatedKey
+          let title = (img.getAttribute('title') || img.getAttribute('alt') || '').trim();
+          if (!title || title === 'รูปภาพประกอบเคส') {
+            const parentEl = img.closest('p, div, li');
+            const pText = parentEl ? (parentEl.textContent || '').trim() : '';
+            const tagMatch = pText.match(/\[\s*เอกสารแนบ\s*(\d+)?\s*(?:[:：\-–—]\s*)?([^\]]+)?\]/i);
+            if (tagMatch && tagMatch[2]) {
+              title = tagMatch[2].trim();
+            } else {
+              title = `ภาพประกอบที่ ${i + 1}`;
+            }
+          }
+
+          const gatedParent = img.closest('.gated-sub-item');
+          const gatedKey = (gatedParent ? gatedParent.getAttribute('data-gated-key') : null) || lookupGatedKey(src);
+          const isGated = Boolean(sec.gated || gatedParent || gatedKey);
+
+          attachments.push({
+            id: 'att_' + attachments.length,
+            num: null,
+            title: title,
+            type: 'image',
+            url: src,
+            previewUrl: src,
+            section: sec.key,
+            isGated: isGated,
+            isUnlocked: !isGated,
+            gatedKey: gatedKey
+          });
         });
-      });
+      }
     });
 
     // Deterministic numbering resolution
@@ -5505,17 +5556,36 @@ const StationDocViewer = (function() {
     _drawerEl.classList.toggle('expanded', _isExpanded);
   }
 
-  /**
-   * Load a case into StationDocViewer.
-   * Parses attachments, updates floating pill and tab list.
-   */
-  function loadCase(caseObj, options = {}) {
-    ensureDomElements();
-    _activeCase = caseObj;
-    _attachments = extractAttachmentsFromCase(caseObj);
-    _currentIndex = 0;
+  function _isAttachmentVisible(att) {
+    if (!att) return false;
+    if (_accessState.isExaminer) return true;
+    if (!att.isGated) return true;
+    const secs = _accessState.unlockedSections || {};
+    if (att.section === 'patient' && secs.patient) return true;
+    if (att.section === 'equipment' && secs.equipment) return true;
+    if (att.gatedKey) {
+      const items = _accessState.unlockedItems || {};
+      if (items[att.gatedKey]) return true;
+      const altKey = att.gatedKey.startsWith('patient_')
+        ? att.gatedKey.replace(/^patient_/, 'patientInfo_')
+        : att.gatedKey.replace(/^patientInfo_/, 'patient_');
+      if (items[altKey]) return true;
+    }
+    return false;
+  }
 
-    // Update Floating Pill
+  function _refreshVisibleAttachments() {
+    ensureDomElements();
+    const prevActive = _attachments[_currentIndex] || null;
+    _attachments = _allAttachments.filter(_isAttachmentVisible);
+
+    if (prevActive) {
+      const newIdx = _attachments.findIndex(a => a.id === prevActive.id);
+      _currentIndex = newIdx !== -1 ? newIdx : 0;
+    } else {
+      _currentIndex = 0;
+    }
+
     const count = _attachments.length;
     const badgeEl = document.getElementById('doc-pill-badge-count');
     if (badgeEl) badgeEl.textContent = String(count);
@@ -5528,10 +5598,8 @@ const StationDocViewer = (function() {
       }
     }
 
-    // Render tab buttons
     _renderTabs();
 
-    // If drawer is already open, show the active station's attachments
     if (_isOpen) {
       if (count > 0) {
         _renderCurrentAttachment();
@@ -5541,6 +5609,42 @@ const StationDocViewer = (function() {
     }
 
     return _attachments;
+  }
+
+  function setGatedAccess(accessConfig = {}) {
+    _accessState = {
+      isExaminer: Boolean(accessConfig.isExaminer),
+      unlockedSections: {
+        patient: Boolean(accessConfig.unlockedSections && (accessConfig.unlockedSections.patient || accessConfig.unlockedSections.patientInfo)),
+        equipment: Boolean(accessConfig.unlockedSections && accessConfig.unlockedSections.equipment)
+      },
+      unlockedItems: Object.assign({}, accessConfig.unlockedItems || {})
+    };
+    return _refreshVisibleAttachments();
+  }
+
+  /**
+   * Load a case into StationDocViewer.
+   * Parses attachments, applies gated access filtering, and updates floating pill & dropdown.
+   */
+  function loadCase(caseObj, options = {}) {
+    ensureDomElements();
+    _activeCase = caseObj;
+    _allAttachments = extractAttachmentsFromCase(caseObj);
+    _currentIndex = 0;
+
+    if (options && options.access) {
+      return setGatedAccess(options.access);
+    }
+    _accessState = {
+      isExaminer: Boolean(options && options.isExaminer),
+      unlockedSections: {
+        patient: Boolean(options && options.unlockedSections && (options.unlockedSections.patient || options.unlockedSections.patientInfo)),
+        equipment: Boolean(options && options.unlockedSections && options.unlockedSections.equipment)
+      },
+      unlockedItems: Object.assign({}, (options && options.unlockedItems) || {})
+    };
+    return _refreshVisibleAttachments();
   }
 
   function _renderTabs() {
@@ -5696,25 +5800,37 @@ const StationDocViewer = (function() {
   function openByUrl(url) {
     if (!url) return;
     const clean = url.trim();
-    const idx = _attachments.findIndex(a => a.url === clean || a.previewUrl === clean || (extractDriveId(a.url) && extractDriveId(a.url) === extractDriveId(clean)));
-    if (idx !== -1) {
-      open(idx);
-    } else {
-      // Dynamic single attachment open
-      const driveId = extractDriveId(clean);
-      const isPdf = /\.pdf(?:\?|$)/i.test(clean);
-      const newAtt = {
-        id: 'att_dyn',
-        num: _attachments.length + 1,
-        title: 'เอกสารแนบ',
-        type: driveId ? 'drive-pdf' : (isPdf ? 'direct-pdf' : 'image'),
-        url: driveId ? extractCleanDriveViewUrl(clean) : clean,
-        previewUrl: driveId ? extractGoogleDrivePreviewUrl(clean) : clean
-      };
-      _attachments.push(newAtt);
-      _currentIndex = _attachments.length - 1;
-      open(_currentIndex);
+    const cleanDriveId = extractDriveId(clean);
+    const matchFn = (a) => a.url === clean || a.previewUrl === clean || (cleanDriveId && extractDriveId(a.url) === cleanDriveId);
+
+    const visibleIdx = _attachments.findIndex(matchFn);
+    if (visibleIdx !== -1) {
+      open(visibleIdx);
+      return;
     }
+
+    // Block opening if this URL belongs to a currently locked gated attachment
+    const hiddenLocked = _allAttachments.find(matchFn);
+    if (hiddenLocked && !_isAttachmentVisible(hiddenLocked)) {
+      return;
+    }
+
+    // Dynamic single attachment open (only for non-gated external links)
+    const driveId = cleanDriveId;
+    const isPdf = /\.pdf(?:\?|$)/i.test(clean);
+    const newAtt = {
+      id: 'att_dyn',
+      num: _attachments.length + 1,
+      title: 'เอกสารแนบ',
+      type: driveId ? 'drive-pdf' : (isPdf ? 'direct-pdf' : 'image'),
+      url: driveId ? extractCleanDriveViewUrl(clean) : clean,
+      previewUrl: driveId ? extractGoogleDrivePreviewUrl(clean) : clean,
+      isGated: false,
+      isUnlocked: true
+    };
+    _attachments.push(newAtt);
+    _currentIndex = _attachments.length - 1;
+    open(_currentIndex);
   }
 
   function openByImageSrc(src) {
@@ -5748,6 +5864,7 @@ const StationDocViewer = (function() {
   return {
     init: ensureDomElements,
     loadCase: loadCase,
+    setGatedAccess: setGatedAccess,
     extractAttachments: extractAttachmentsFromCase,
     extractAttachmentsFromCase: extractAttachmentsFromCase,
     formatContentHtml: formatContentHtml,
@@ -5763,6 +5880,7 @@ const StationDocViewer = (function() {
     zoomImage: zoomImage,
     resetImageTransform: resetImageTransform,
     getAttachments: () => _attachments,
+    getAllAttachments: () => _allAttachments,
     getActiveIndex: () => _currentIndex,
     isOpen: () => _isOpen
   };

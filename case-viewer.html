@@ -3243,11 +3243,33 @@
       // Load station attachments into StationDocViewer (Google Drive PDF / Docs / Images)
       if (typeof window.StationDocViewer !== 'undefined' && typeof window.StationDocViewer.loadCase === 'function') {
         try {
-          window.StationDocViewer.loadCase(c);
+          window.StationDocViewer.loadCase(c, { access: buildViewerDocAccess(c) });
         } catch (docErr) {
           console.warn('StationDocViewer loadCase error in viewer:', docErr);
         }
       }
+    }
+
+    function buildViewerDocAccess(c) {
+      const cid = (c && c.caseId) || activeCaseId || '';
+      const unlocked = window._viewerGatedUnlocked || {};
+      const unlockedItems = {};
+      if (cid) {
+        const prefix = cid + '_item_';
+        Object.keys(unlocked).forEach(k => {
+          if (k.startsWith(prefix) && unlocked[k]) {
+            unlockedItems[k.slice(prefix.length)] = true;
+          }
+        });
+      }
+      return {
+        isExaminer: (currentRole === 'examiner'),
+        unlockedSections: {
+          patient: Boolean(cid && unlocked[cid + '_patient']),
+          equipment: Boolean(cid && unlocked[cid + '_equipment'])
+        },
+        unlockedItems: unlockedItems
+      };
     }
 
     function getViewerLayoutPreference() {
@@ -3421,6 +3443,9 @@
           : rawScenario;
         const scEl = document.getElementById('case-scenario-content');
         if (scEl) scEl.innerHTML = cleanScenario || '<p>ไม่มีข้อมูลสถานการณ์</p>';
+        if (typeof window.StationDocViewer !== 'undefined' && typeof window.StationDocViewer.setGatedAccess === 'function') {
+          window.StationDocViewer.setGatedAccess(buildViewerDocAccess(c));
+        }
       }
     }
 

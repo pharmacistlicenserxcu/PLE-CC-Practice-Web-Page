@@ -14,7 +14,10 @@ from googleapiclient.discovery import build
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-CRED_FILE = r"c:\Users\thana\Desktop\PLE-CC\gemini-sheets-editor-497118-060a7f15daf9.json"
+CRED_FILE = os.environ.get(
+    'PLE_CC_GCP_SA_FILE',
+    os.path.join(os.path.expanduser('~'), '.secrets', 'gcp', 'gemini-sheets-editor-497118-060a7f15daf9.json'),
+)
 spreadsheet_id = '1Fuakz3nCXa7klgQznrtGUNVRvNp_g9BJRfWNHD0awxI'
 
 KNOWN_SOURCE_DOCS = [

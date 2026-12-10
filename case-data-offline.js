@@ -1,12 +1,12 @@
 /**
  * PLE-CC2 OSPE Practice System — Offline Case List Metadata (Auto-Generated)
- * Version: v_20261210_171213
- * Generated on 2026-12-10 17:12:13
+ * Version: v_20261210_172426
+ * Generated on 2026-12-10 17:24:26
  */
 
 const OFFLINE_DATA = {
-  "version": "v_20261210_171213",
-  "generatedAt": "2026-12-10 17:12:13",
+  "version": "v_20261210_172426",
+  "generatedAt": "2026-12-10 17:24:26",
   "totalCases": 477,
   "cases": [
     {
@@ -364,8 +364,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5303",
@@ -382,8 +381,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5318",
@@ -400,8 +398,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5320",
@@ -418,8 +415,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL53211",
@@ -436,8 +432,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5322",
@@ -454,8 +449,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5323",
@@ -472,8 +466,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5324",
@@ -490,8 +483,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5327",
@@ -508,8 +500,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5328",
@@ -526,8 +517,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5329",
@@ -544,8 +534,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5402",
@@ -562,8 +551,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5404",
@@ -580,8 +568,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5410",
@@ -598,8 +585,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5412",
@@ -616,8 +602,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5413",
@@ -634,8 +619,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5415",
@@ -652,8 +636,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5421",
@@ -670,8 +653,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5423",
@@ -688,8 +670,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5424",
@@ -706,8 +687,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5425",
@@ -724,8 +704,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5426",
@@ -742,8 +721,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5429",
@@ -760,8 +738,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5502",
@@ -778,8 +755,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5504",
@@ -796,8 +772,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5509",
@@ -814,8 +789,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5510",
@@ -832,8 +806,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5512",
@@ -850,8 +823,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5513",
@@ -868,8 +840,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5514",
@@ -886,8 +857,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5515",
@@ -904,8 +874,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5521",
@@ -922,8 +891,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5523",
@@ -940,8 +908,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5524",
@@ -958,8 +925,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5525",
@@ -976,8 +942,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5527",
@@ -994,8 +959,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5528",
@@ -1012,8 +976,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5529",
@@ -1030,8 +993,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5602",
@@ -1048,8 +1010,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5604",
@@ -1066,8 +1027,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5608",
@@ -1084,8 +1044,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5610",
@@ -1102,8 +1061,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5613",
@@ -1120,8 +1078,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5614",
@@ -1138,8 +1095,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5615",
@@ -1156,8 +1112,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5621",
@@ -1174,8 +1129,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5622",
@@ -1192,8 +1146,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5701",
@@ -1210,8 +1163,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5702",
@@ -1228,8 +1180,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5709",
@@ -1246,8 +1197,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5710",
@@ -1264,8 +1214,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5712",
@@ -1282,8 +1231,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5713",
@@ -1300,8 +1248,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5715",
@@ -1318,8 +1265,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5716",
@@ -1336,8 +1282,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5717",
@@ -1354,8 +1299,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5718",
@@ -1372,8 +1316,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5719",
@@ -1390,8 +1333,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5720",
@@ -1408,8 +1350,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5723",
@@ -1426,8 +1367,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5724",
@@ -1444,8 +1384,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5802",
@@ -1462,8 +1401,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5804",
@@ -1480,8 +1418,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5805",
@@ -1498,8 +1435,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5810",
@@ -1516,8 +1452,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5811",
@@ -1534,8 +1469,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5814",
@@ -1552,8 +1486,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5902",
@@ -1570,8 +1503,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5904",
@@ -1588,8 +1520,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5910A",
@@ -1606,8 +1537,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5910B",
@@ -1624,8 +1554,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5911",
@@ -1642,8 +1571,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5914",
@@ -1660,8 +1588,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL5916",
@@ -1678,8 +1605,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6002",
@@ -1696,8 +1622,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6004",
@@ -1714,8 +1639,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6005",
@@ -1732,8 +1656,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6010",
@@ -1750,8 +1673,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6011",
@@ -1768,8 +1690,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6014S",
@@ -1786,8 +1707,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6014V",
@@ -1804,8 +1724,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6016",
@@ -1822,8 +1741,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61102",
@@ -1840,8 +1758,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61104",
@@ -1858,8 +1775,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61105",
@@ -1876,8 +1792,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61109",
@@ -1894,8 +1809,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61110",
@@ -1912,8 +1826,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61113",
@@ -1930,8 +1843,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61115",
@@ -1948,8 +1860,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61202",
@@ -1966,8 +1877,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61204",
@@ -1984,8 +1894,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61205",
@@ -2002,8 +1911,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61209",
@@ -2020,8 +1928,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61213",
@@ -2038,8 +1945,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61304",
@@ -2056,8 +1962,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL61315",
@@ -2074,8 +1979,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6204",
@@ -2092,8 +1996,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6205",
@@ -2110,8 +2013,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6212",
@@ -2128,8 +2030,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6213",
@@ -2146,8 +2047,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6214",
@@ -2164,8 +2064,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6604",
@@ -2182,8 +2081,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6605",
@@ -2200,8 +2098,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6607",
@@ -2218,8 +2115,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6608",
@@ -2236,8 +2132,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6611",
@@ -2254,8 +2149,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6614",
@@ -2272,8 +2166,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6615",
@@ -2290,8 +2183,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6616",
@@ -2308,8 +2200,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6802",
@@ -2326,8 +2217,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6803",
@@ -2344,8 +2234,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6807",
@@ -2362,8 +2251,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6808",
@@ -2380,8 +2268,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6814",
@@ -2398,8 +2285,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL6816",
@@ -2416,8 +2302,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL83M101",
@@ -2536,8 +2421,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CL83M109",
@@ -3646,11 +3530,11 @@ const OFFLINE_DATA = {
     },
     {
       "caseId": "OSPE-CLALLERGY01",
-      "title": "OSPE-CLALLERGY01",
+      "title": "การประเมินและส่งมอบบัตรแพ้ยา Amoxicillin (ผื่นลมพิษและ Angioedema)",
       "category": "Clinic",
-      "mainGroup": "Mock Exam 2569",
-      "subTopic": "🔒 ข้อสอบลับ (ต้องใช้รหัสผ่าน)",
-      "disease": "🔒 ล็อกด้วยรหัสผ่าน (Secret Mock)",
+      "mainGroup": "การประเมินการแพ้ยา",
+      "subTopic": "",
+      "disease": "Type I Immediate Hypersensitivity, Drug Allergy Card Delivery, Complete Naranjo Algorithm",
       "difficulty": 2,
       "docId": "1Bjdz8c6-Gr5GIHGllXIvt0FLPeWTAdZy586vtVDOr24",
       "author": "คณะทำงานคลังข้อสอบร่วมสมรรถนะเภสัชกรรม (ระบบกลาง)",
@@ -3659,17 +3543,15 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "isProtected": true,
-      "hasPassword": true
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCOUNSEL01",
-      "title": "OSPE-CLCOUNSEL01",
+      "title": "การแยกแยะอาการไม่พึงประสงค์ Hypoglycemia vs Drug Allergy ในผู้ป่วยเบาหวาน",
       "category": "Clinic",
-      "mainGroup": "Mock Exam 2569",
-      "subTopic": "🔒 ข้อสอบลับ (ต้องใช้รหัสผ่าน)",
-      "disease": "🔒 ล็อกด้วยรหัสผ่าน (Secret Mock)",
+      "mainGroup": "การให้คำแนะนำด้านยา",
+      "subTopic": "",
+      "disease": "Type 2 Diabetes, Glipizide-induced Hypoglycemia, Rule of 15",
       "difficulty": 2,
       "docId": "1Bjdz8c6-Gr5GIHGllXIvt0FLPeWTAdZy586vtVDOr24",
       "author": "คณะทำงานคลังข้อสอบร่วมสมรรถนะเภสัชกรรม (ระบบกลาง)",
@@ -3678,17 +3560,15 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "isProtected": true,
-      "hasPassword": true
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCOUNSEL02",
-      "title": "OSPE-CLCOUNSEL02",
+      "title": "การให้คำปรึกษาและจัดการผลข้างเคียงในผู้ป่วยเริ่มยารักษาวัณโรคปอดสูตรมาตรฐาน (2HRZE Counseling)",
       "category": "Clinic",
-      "mainGroup": "Mock Exam 2569",
-      "subTopic": "🔒 ข้อสอบลับ (ต้องใช้รหัสผ่าน)",
-      "disease": "🔒 ล็อกด้วยรหัสผ่าน (Secret Mock)",
+      "mainGroup": "การให้คำแนะนำด้านยา",
+      "subTopic": "",
+      "disease": "Pulmonary Tuberculosis, 2HRZE Regimen, ADR Management & Adherence",
       "difficulty": 2,
       "docId": "1Bjdz8c6-Gr5GIHGllXIvt0FLPeWTAdZy586vtVDOr24",
       "author": "คณะทำงานคลังข้อสอบร่วมสมรรถนะเภสัชกรรม (ระบบกลาง)",
@@ -3697,9 +3577,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "isProtected": true,
-      "hasPassword": true
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8401",
@@ -3716,8 +3594,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8402",
@@ -3734,8 +3611,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8403",
@@ -3752,8 +3628,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8404",
@@ -3770,8 +3645,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8405",
@@ -3788,8 +3662,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8406",
@@ -3806,8 +3679,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8407",
@@ -3824,8 +3696,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8408",
@@ -3842,8 +3713,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLCU8409",
@@ -3860,16 +3730,15 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLISBAR01",
-      "title": "OSPE-CLISBAR01",
+      "title": "การโทรประสานงานแพทย์กรณี Major DDI ระหว่าง Warfarin และ Co-trimoxazole",
       "category": "Clinic",
-      "mainGroup": "Mock Exam 2569",
-      "subTopic": "🔒 ข้อสอบลับ (ต้องใช้รหัสผ่าน)",
-      "disease": "🔒 ล็อกด้วยรหัสผ่าน (Secret Mock)",
+      "mainGroup": "การค้นข้อมูลและประสานงาน",
+      "subTopic": "",
+      "disease": "Atrial Fibrillation with Simple UTI, Major Drug-Drug Interaction",
       "difficulty": 2,
       "docId": "1Bjdz8c6-Gr5GIHGllXIvt0FLPeWTAdZy586vtVDOr24",
       "author": "คณะทำงานคลังข้อสอบร่วมสมรรถนะเภสัชกรรม (ระบบกลาง)",
@@ -3878,17 +3747,15 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "isProtected": true,
-      "hasPassword": true
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLISBAR03",
-      "title": "OSPE-CLISBAR03",
+      "title": "การโทรประสานงานแพทย์กรณี Colchicine Overdose ในผู้ป่วย Acute Kidney Injury (AKI)",
       "category": "Clinic",
-      "mainGroup": "Mock Exam 2569",
-      "subTopic": "🔒 ข้อสอบลับ (ต้องใช้รหัสผ่าน)",
-      "disease": "🔒 ล็อกด้วยรหัสผ่าน (Secret Mock)",
+      "mainGroup": "การค้นข้อมูลและประสานงาน",
+      "subTopic": "",
+      "disease": "Gout with Acute Kidney Injury, Colchicine Toxicity Risk, Lexicomp Renal Dosing",
       "difficulty": 2,
       "docId": "1Bjdz8c6-Gr5GIHGllXIvt0FLPeWTAdZy586vtVDOr24",
       "author": "คณะทำงานคลังข้อสอบร่วมสมรรถนะเภสัชกรรม (ระบบกลาง)",
@@ -3897,9 +3764,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "isProtected": true,
-      "hasPassword": true
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA01",
@@ -3916,8 +3781,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA02",
@@ -3934,8 +3798,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA03",
@@ -3952,8 +3815,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA04",
@@ -3970,8 +3832,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA05",
@@ -3988,8 +3849,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA06",
@@ -4006,8 +3866,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA07",
@@ -4024,8 +3883,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA08",
@@ -4042,8 +3900,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA09",
@@ -4060,8 +3917,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA10",
@@ -4078,8 +3934,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMA11",
@@ -4096,8 +3951,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB01",
@@ -4114,8 +3968,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB02",
@@ -4132,8 +3985,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB03",
@@ -4150,8 +4002,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB04",
@@ -4168,8 +4019,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB05",
@@ -4186,8 +4036,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB06",
@@ -4204,8 +4053,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB07",
@@ -4222,8 +4070,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB08",
@@ -4240,8 +4087,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB09",
@@ -4258,8 +4104,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB10",
@@ -4276,8 +4121,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLMB11",
@@ -4294,8 +4138,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLSD01",
@@ -4882,8 +4725,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLSP09",
@@ -4900,8 +4742,7 @@ const OFFLINE_DATA = {
       "isActive": false,
       "caseStatus": "Inactive",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLSP10",
@@ -4918,8 +4759,7 @@ const OFFLINE_DATA = {
       "isActive": false,
       "caseStatus": "Inactive",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLSP11",
@@ -4936,8 +4776,7 @@ const OFFLINE_DATA = {
       "isActive": false,
       "caseStatus": "Inactive",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLSP12",
@@ -4954,8 +4793,7 @@ const OFFLINE_DATA = {
       "isActive": false,
       "caseStatus": "Inactive",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M01",
@@ -4972,8 +4810,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M02",
@@ -4990,8 +4827,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M03",
@@ -5008,8 +4844,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M04",
@@ -5026,8 +4861,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M05",
@@ -5044,8 +4878,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW1M06",
@@ -5062,8 +4895,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW2M01",
@@ -5080,8 +4912,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW2M02",
@@ -5098,8 +4929,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW2M03",
@@ -5116,8 +4946,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW2M04",
@@ -5152,8 +4981,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW2M06",
@@ -5170,8 +4998,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW3M01",
@@ -5188,8 +5015,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW3M02",
@@ -5224,8 +5050,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW3M04",
@@ -5260,8 +5085,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW3M06",
@@ -5278,8 +5102,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW4M01",
@@ -5296,8 +5119,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW4M02",
@@ -5332,8 +5154,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW4M04",
@@ -5350,8 +5171,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW4M05",
@@ -5368,8 +5188,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-CLW4M06",
@@ -5386,8 +5205,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD83M01",
@@ -5404,8 +5222,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD83M02",
@@ -5881,8 +5698,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W101B",
@@ -5950,8 +5766,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W103B",
@@ -5968,8 +5783,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W201A",
@@ -6058,8 +5872,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W203B",
@@ -6076,8 +5889,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W204A",
@@ -6094,8 +5906,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W204B",
@@ -6112,8 +5923,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W205A",
@@ -6166,8 +5976,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W301B",
@@ -6184,8 +5993,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W302A",
@@ -6202,8 +6010,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W302B",
@@ -6220,8 +6027,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W303A",
@@ -6238,8 +6044,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W303B",
@@ -6256,8 +6061,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W401A",
@@ -6274,8 +6078,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W401B",
@@ -6292,8 +6095,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W402A",
@@ -6310,8 +6112,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W402B",
@@ -6328,8 +6129,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W403A",
@@ -6346,8 +6146,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 6
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84M1W403B",
@@ -6364,8 +6163,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 6
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PD84W101",
@@ -6518,8 +6316,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PDCU8402",
@@ -6536,8 +6333,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PDCU8403",
@@ -6554,8 +6350,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PDCU8404",
@@ -6572,8 +6367,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 8
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PDCU8405",
@@ -6590,8 +6384,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     },
     {
       "caseId": "OSPE-PDLQ01",
@@ -8342,8 +8135,7 @@ const OFFLINE_DATA = {
       "isActive": true,
       "caseStatus": "Active",
       "linkedNextCase": "",
-      "linkedFromCase": "",
-      "durationMin": 4
+      "linkedFromCase": ""
     }
   ]
 };

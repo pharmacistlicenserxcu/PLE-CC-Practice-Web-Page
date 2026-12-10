@@ -2004,6 +2004,13 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
     }
   };
 
+  window.openStationDocsFromMenu = function () {
+    window.closeUnifiedExamToolsMenu();
+    if (window.StationDocViewer && typeof window.StationDocViewer.toggle === 'function') {
+      window.StationDocViewer.toggle();
+    }
+  };
+
   window.toggleMaximizeStationChat = function () {
     const drawer = document.getElementById('station-chat-drawer');
     const btn = document.getElementById('btn-maximize-chat');

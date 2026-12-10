@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.11 (Hide gated examiner-only attachments from StationDocViewer until released)
+ * Version: ple-cc2-ospe-v1.7.12 (Merge Station Attachments button into Unified Tools menu)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.11';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.12';
 const ASSETS = [
   './',
   './index.html',

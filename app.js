@@ -5590,8 +5590,18 @@ const StationDocViewer = (function() {
     const badgeEl = document.getElementById('doc-pill-badge-count');
     if (badgeEl) badgeEl.textContent = String(count);
 
+    const menuDocsItem = document.getElementById('menu-station-docs-item');
+    const menuDocsBadge = document.getElementById('menu-docs-count-badge');
+    if (menuDocsBadge) menuDocsBadge.textContent = String(count);
+    if (menuDocsItem) {
+      menuDocsItem.style.display = count > 0 ? 'flex' : 'none';
+    }
+
     if (_pillEl) {
-      if (count > 0 && !_isOpen) {
+      if (menuDocsItem) {
+        // Merged into Unified Tools menu; keep separate floating pill hidden
+        _pillEl.style.display = 'none';
+      } else if (count > 0 && !_isOpen) {
         _pillEl.style.display = 'inline-flex';
       } else {
         _pillEl.style.display = 'none';
@@ -5766,7 +5776,8 @@ const StationDocViewer = (function() {
     ensureDomElements();
     _isOpen = false;
     if (_drawerEl) _drawerEl.classList.remove('active');
-    if (_pillEl && _attachments.length > 0) {
+    const menuDocsItem = document.getElementById('menu-station-docs-item');
+    if (_pillEl && !menuDocsItem && _attachments.length > 0) {
       _pillEl.style.display = 'inline-flex';
     }
   }

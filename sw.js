@@ -4,10 +4,10 @@
  * ====================================================
  * จัดการ Caching ทรัพยากรระบบเพื่อเพิ่มความเร็วในการโหลด (Preloading) 
  * และสนับสนุนการเข้าใช้งานแบบออฟไลน์ (Offline Mode)
- * Version: ple-cc2-ospe-v1.7.12 (Merge Station Attachments button into Unified Tools menu)
+ * Version: ple-cc2-ospe-v1.7.13 (Sync 18 OSPE cases with Rx_Prescription_App Drive PDFs)
  */
 
-const CACHE_NAME = 'ple-cc2-ospe-v1.7.12';
+const CACHE_NAME = 'ple-cc2-ospe-v1.7.13';
 const ASSETS = [
   './',
   './index.html',

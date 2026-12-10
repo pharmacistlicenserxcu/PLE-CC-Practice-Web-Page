@@ -1,12 +1,12 @@
 /**
  * PLE-CC2 OSPE Practice System — Offline Case List Metadata (Auto-Generated)
- * Version: v_20261210_091222
- * Generated on 2026-12-10 09:12:22
+ * Version: v_20261210_171213
+ * Generated on 2026-12-10 17:12:13
  */
 
 const OFFLINE_DATA = {
-  "version": "v_20261210_091222",
-  "generatedAt": "2026-12-10 09:12:22",
+  "version": "v_20261210_171213",
+  "generatedAt": "2026-12-10 17:12:13",
   "totalCases": 477,
   "cases": [
     {

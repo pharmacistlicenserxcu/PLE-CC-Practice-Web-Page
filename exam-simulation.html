@@ -12,7 +12,6 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css?v=v_20261019_225500">
   <script src="case-data-offline.js?v=v_20261210_175029"></script>
-  <script src="case-details-offline.js?v=v_20261210_175029"></script>
   <script src="app.js?v=v_20261210_175029"></script>
   <script src="scratchpad.js?v=20261004_201700"></script>
   <style>
@@ -1883,21 +1882,30 @@
   <!-- Topbar — Exam Simulation -->
   <div class="topbar" id="main-nav">
     <div class="topbar-left">
-      <a href="index.html" class="back-btn" id="nav-logo">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        หน้าแรก
+      <a href="index.html" class="back-btn" id="nav-logo" aria-label="กลับสู่หน้าแรก">
+        <span class="back-arrow">←</span>
+        <span class="back-text">หน้าแรก</span>
       </a>
     </div>
+
     <div class="titles">
-      <div class="app-name">🎯 จำลองสอบ OSPE</div>
-      <div class="app-sub">ระบบจำลองสอบเสมือนจริง PLE-CC2</div>
+      <div class="app-name">RxCU OSPE Hub</div>
+      <div class="app-sub">จำลองสอบจับเวลา PLE-CC2</div>
     </div>
+
+    <nav class="topbar-nav-tabs" aria-label="เมนูหลัก">
+      <a href="index.html" class="topbar-nav-tab">หน้าแรก</a>
+      <a href="case-library.html" class="topbar-nav-tab">คลังเคส</a>
+      <a href="exam-simulation.html" class="topbar-nav-tab active" aria-current="page">จำลองสอบ</a>
+      <a href="video-library.html" class="topbar-nav-tab">คลิปเทคนิค</a>
+      <a href="handbook-library.html" class="topbar-nav-tab">คู่มือทักษะ</a>
+    </nav>
+
     <div class="topbar-right">
-      <a href="handbook-library.html" class="icon-btn" title="📖 คู่มือทักษะสภาฯ">📖</a>
-      <a href="video-library.html" class="icon-btn" title="🎬 คลิปเทคนิค">🎬</a>
-      <a href="case-library.html" class="icon-btn" title="คลังเคส">📚</a>
-      <button class="icon-btn" onclick="toggleFullscreen()" title="เต็มจอ">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <button class="icon-btn" onclick="toggleFullscreen()" title="เต็มจอ" aria-label="เต็มจอ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
       </button>
     </div>
   </div>
@@ -2001,8 +2009,45 @@
             กำหนดสัดส่วนสถานี สุ่มข้อสอบสด หรือเปิดระบบจับคู่จำลองร่วมกันกับเพื่อนแบบเรียลไทม์
           </p>
 
-          <!-- Tab Selector Buttons -->
-          <div class="tabs-bar" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;">
+          <!-- 3-Step Visual Setup Wizard Indicator -->
+          <div id="setup-wizard-steps" class="setup-wizard-steps" aria-label="ขั้นตอนการตั้งค่าสอบ">
+            <div class="wizard-step active" data-step="1">
+              <span class="wizard-step-num">1</span>
+              <span class="wizard-step-label">รูปแบบการซ้อม</span>
+            </div>
+            <div class="wizard-step-sep" aria-hidden="true">→</div>
+            <div class="wizard-step active" data-step="2">
+              <span class="wizard-step-num">2</span>
+              <span class="wizard-step-label">ชุดข้อสอบ</span>
+            </div>
+            <div class="wizard-step-sep" aria-hidden="true">→</div>
+            <div class="wizard-step active" data-step="3">
+              <span class="wizard-step-num">3</span>
+              <span class="wizard-step-label">เวลา &amp; เสียงเตือน</span>
+            </div>
+          </div>
+
+          <!-- 3-Card Unified Mode Selector (Solo / Host / Join) -->
+          <div class="setup-mode-cards" role="tablist" aria-label="เลือกรูปแบบการซ้อม">
+            <button type="button" id="wizard-mode-solo" class="setup-mode-card active" onclick="selectWizardSetupMode('solo')">
+              <span class="setup-mode-icon" aria-hidden="true">👤</span>
+              <span class="setup-mode-title">ซ้อมเดี่ยว (Solo)</span>
+              <span class="setup-mode-sub">จับเวลาและประเมินตนเองทันที</span>
+            </button>
+            <button type="button" id="wizard-mode-host" class="setup-mode-card" onclick="selectWizardSetupMode('host')">
+              <span class="setup-mode-icon" aria-hidden="true">👑</span>
+              <span class="setup-mode-title">สร้างห้องออนไลน์ (Host)</span>
+              <span class="setup-mode-sub">เปิดห้องรับรหัส PIN 4 หลัก</span>
+            </button>
+            <button type="button" id="wizard-mode-join" class="setup-mode-card" onclick="selectWizardSetupMode('join')">
+              <span class="setup-mode-icon" aria-hidden="true">🚪</span>
+              <span class="setup-mode-title">เข้าร่วมห้อง (Join)</span>
+              <span class="setup-mode-sub">กรอกชื่อ + รหัส PIN 4 หลัก</span>
+            </button>
+          </div>
+
+          <!-- Legacy Tab Selector Buttons (Kept hidden/synced for backward compatibility) -->
+          <div class="tabs-bar" style="display: none; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.75rem;">
             <button id="setup-tab-solo-btn" type="button" class="btn btn-primary" style="flex: 1; padding: 0.5rem;" onclick="toggleSetupView('solo')">👤 Solo</button>
             <button id="setup-tab-lobby-btn" type="button" class="btn btn-secondary" style="flex: 1; padding: 0.5rem;" onclick="toggleSetupView('lobby')">👥 Online</button>
           </div>
@@ -2079,23 +2124,28 @@
                   </label>
 
                   <!-- Cohort Capacity / Database Routing Selector (เฉพาะ Mode Cohort เท่านั้น) -->
-                  <div id="cohort-capacity-config" style="display: none; margin: 0.2rem 0 0.4rem 1.4rem; padding: 0.75rem 0.95rem; background: rgba(99, 102, 241, 0.05); border: 1px dashed var(--primary); border-radius: var(--radius-sm);">
-                    <div style="font-size: 0.83rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.35rem;">
-                      <span>⚡</span> เลือกขนาดห้องสอบ (Cohort Scale)
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem;">
-                      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                        <input type="radio" name="cohort-db-scale" value="normal" checked>
-                        <span>🔘 <strong>ขนาดน้อยกว่า 100 คน (&lt; 100 คน)</strong> <span style="color: var(--text-muted); font-size: 0.76rem;">(สลับ Database อัตโนมัติ เพื่อกระจาย Quota)</span></span>
-                      </label>
-                      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                        <input type="radio" name="cohort-db-scale" value="mega">
-                        <span>🔘 <strong>ขนาดมากกว่า 100 คน (&ge; 100 คน)</strong> <span style="color: #6366f1; font-weight: 600; font-size: 0.76rem;">(Mega Dual-Cluster สอบรวมทั้งรุ่น)</span></span>
-                      </label>
-                    </div>
-                    <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.45rem; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 0.35rem;">
-                      ℹ️ เพื่อการเลือกระบบการใช้ Realtime Database ให้เว็บคล่องตัวและเสถียรสูงสุด
-                    </div>
+                  <div id="cohort-capacity-config" style="display: none; margin: 0.25rem 0 0.4rem 1.4rem;">
+                    <details class="setup-advanced-details">
+                      <summary>⚙️ ตั้งค่าขนาดห้องสอบขั้นสูง (สำหรับประธานจัดสอบ)</summary>
+                      <div style="padding-top: 0.6rem;">
+                        <div style="font-size: 0.83rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.35rem;">
+                          <span>⚡</span> เลือกขนาดห้องสอบ (Cohort Scale)
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.82rem;">
+                          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="cohort-db-scale" value="normal" checked>
+                            <span>🔘 <strong>ขนาดน้อยกว่า 100 คน (&lt; 100 คน)</strong> <span style="color: var(--text-muted); font-size: 0.76rem;">(สลับ Database อัตโนมัติ เพื่อกระจาย Quota)</span></span>
+                          </label>
+                          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="cohort-db-scale" value="mega">
+                            <span>🔘 <strong>ขนาดมากกว่า 100 คน (&ge; 100 คน)</strong> <span style="color: #6366f1; font-weight: 600; font-size: 0.76rem;">(Mega Dual-Cluster สอบรวมทั้งรุ่น)</span></span>
+                          </label>
+                        </div>
+                        <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.45rem; border-top: 1px solid rgba(0,0,0,0.06); padding-top: 0.35rem;">
+                          ℹ️ เพื่อการเลือกระบบการใช้ Realtime Database ให้เว็บคล่องตัวและเสถียรสูงสุด
+                        </div>
+                      </div>
+                    </details>
                   </div>
 
                   <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.86rem; cursor: pointer; background: var(--surface); padding: 0.5rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
@@ -2141,9 +2191,14 @@
 
             <!-- 1. Proportion Checkboxes + Number Inputs Container -->
             <div id="config-proportion-container" class="form-group">
-              <label class="form-label" style="margin-bottom: 0.75rem; display: block; font-weight: 600;">
-                สัดส่วนหมวดวิชา
-              </label>
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+                <label class="form-label" style="margin-bottom: 0; font-weight: 600;">
+                  สัดส่วนหมวดวิชา
+                </label>
+                <button type="button" class="setup-quick-preset-btn" onclick="applyStandard16StationPreset()">
+                  ⚡ สุ่มชุดมาตรฐาน 16 สถานี (Clinic 8 : Product 6 : SAP 2)
+                </button>
+              </div>
               
               <div class="proportion-grid">
                 <div class="proportion-row" id="proportion-row-clinic" style="margin-bottom: 0;">
@@ -2179,8 +2234,12 @@
                 รวม: Clinic 8 + Product 6 + SAP 2 = <strong>16 สถานี</strong>
               </p>
 
-              <!-- Multi-Source Selector Block -->
-              <div class="sim-filter-section collapsed" id="sim-sources-filter-section">
+              <!-- Advanced Scope Filters Collapsible Wrapper -->
+              <details class="setup-advanced-details" id="sim-advanced-scope-details" style="margin-top: 0.75rem;">
+                <summary>🎯 ปรับขอบเขตโรคและแหล่งที่มาข้อสอบ (ขั้นสูง)</summary>
+                <div style="padding-top: 0.65rem;">
+                  <!-- Multi-Source Selector Block -->
+                  <div class="sim-filter-section collapsed" id="sim-sources-filter-section">
                 <div class="sim-filter-header" onclick="toggleSectionCollapse('sim-sources-filter-section')">
                   <span class="sim-filter-title">
                     <span class="sim-filter-arrow">▼</span>
@@ -2223,6 +2282,8 @@
                   </div>
                 </div>
               </div>
+                </div>
+              </details>
             </div>
 
             <!-- 2. Exam Set Container (Shown in 'set' mode) -->
@@ -2329,12 +2390,16 @@
             </div>
 
             <!-- Alarm Sound Selector for Solo Mode -->
-            <div style="margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">🔔 เสียงกริ่งหมดเวลา:</span>
-                <button type="button" class="sim-btn-xs" style="padding: 0.15rem 0.45rem; font-size: 0.72rem; border-radius:4px;" onclick="previewCurrentAlarmSound('solo')">ทดลองฟัง</button>
+            <div style="margin-bottom: 0.75rem; padding: 0.65rem 0.75rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; gap: 0.5rem; flex-wrap: wrap;">
+                <span style="font-size: 0.8rem; color: var(--text-primary); font-weight: 700;">🔔 เสียงกริ่งหมดเวลา:</span>
+                <button type="button" class="sim-btn-xs" style="padding: 0.2rem 0.55rem; font-size: 0.74rem; border-radius: 6px;" onclick="previewCurrentAlarmSound('solo')">🔊 ทดลองฟัง</button>
               </div>
-              <select id="solo-alarm-sound-select" class="select-filter" style="width: 100%; font-size: 0.82rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-primary); font-weight: 500;" onchange="updateRoomAlarmSound(this.value)">
+              <div class="alarm-category-toggle" id="solo-alarm-cat-toggle">
+                <button type="button" class="alarm-cat-btn active" data-cat="standard" onclick="setAlarmSoundCategory('solo', 'standard')">🔔 กระดิ่งมาตรฐานสนามสอบ</button>
+                <button type="button" class="alarm-cat-btn" data-cat="fun" onclick="setAlarmSoundCategory('solo', 'fun')">🎵 เสียงเอฟเฟกต์สร้างสีสัน</button>
+              </div>
+              <select id="solo-alarm-sound-select" class="select-filter" style="display: none; width: 100%; font-size: 0.82rem; padding: 0.4rem 0.5rem; margin-top: 0.45rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-primary); font-weight: 500;" onchange="updateRoomAlarmSound(this.value)">
                 <option value="school-bell">🔔 กระดิ่งมาตรฐาน (Standard Bell)</option>
                 <option value="random">🎲 สุ่มเสียงอัตโนมัติทุกรอบ (Random Alarm)</option>
                 <optgroup label="🔥 เพลงฮิต TikTok ล่าสุด (39 เพลง)">
@@ -2460,7 +2525,7 @@
         <!-- Modern Minimalist Lobby Screen -->
         <div id="lobby-waiting-screen" class="lobby-waiting-card" style="display: none;">
           
-          <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="text-align: center; margin-bottom: 1.25rem;">
             <h3 style="font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;" id="lobby-waiting-title">
               Standard Practice Room
             </h3>
@@ -2468,6 +2533,9 @@
               ระบบจำลองสอบ OSPE ร่วมกันแบบเรียลไทม์
             </p>
             <div id="lobby-waiting-msg" style="margin-top: 0.45rem; font-size: 0.82rem; color: var(--primary); font-weight: 600;"></div>
+            <div id="lobby-guidance-banner" class="lobby-guidance-banner">
+              💡 <strong>ขั้นตอนถัดไป:</strong> เลือกบทบาทของคุณ (ผู้เข้าสอบ / ผู้ประเมิน) และกดเข้าประจำโต๊ะหรือฐานสอบที่ว่างอยู่ (ขอบสีเขียว) จากนั้นกดปุ่มพร้อมเมื่อเตรียมตัวเสร็จ
+            </div>
           </div>
           
           <!-- 2-Column Responsive Layout -->
@@ -2538,9 +2606,13 @@
               <div id="lobby-alarm-sound-box" class="lobby-box">
                 <div class="lobby-box-header">
                   <span>เสียงกริ่งหมดเวลา</span>
-                  <button type="button" class="sim-btn-xs" style="padding: 0.15rem 0.45rem; font-size: 0.72rem; border-radius:4px;" onclick="previewCurrentAlarmSound()">ทดลองฟัง</button>
+                  <button type="button" class="sim-btn-xs" style="padding: 0.15rem 0.45rem; font-size: 0.72rem; border-radius:4px;" onclick="previewCurrentAlarmSound()">🔊 ทดลองฟัง</button>
                 </div>
-                <select id="lobby-alarm-sound-select" class="select-filter" style="width: 100%; font-size: 0.82rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-primary); font-weight: 500;" onchange="updateRoomAlarmSound(this.value)">
+                <div class="alarm-category-toggle" id="lobby-alarm-cat-toggle" style="margin-bottom: 0.45rem;">
+                  <button type="button" class="alarm-cat-btn active" data-cat="standard" onclick="setAlarmSoundCategory('lobby', 'standard')">🔔 กระดิ่งมาตรฐาน</button>
+                  <button type="button" class="alarm-cat-btn" data-cat="fun" onclick="setAlarmSoundCategory('lobby', 'fun')">🎵 เสียงเอฟเฟกต์</button>
+                </div>
+                <select id="lobby-alarm-sound-select" class="select-filter" style="display: none; width: 100%; font-size: 0.82rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text-primary); font-weight: 500;" onchange="updateRoomAlarmSound(this.value)">
                   <option value="school-bell">🔔 กระดิ่งมาตรฐาน (Standard Bell)</option>
                   <option value="random">🎲 สุ่มเสียงอัตโนมัติทุกรอบ (Random Alarm)</option>
                   <optgroup label="🔥 เพลงฮิต TikTok ล่าสุด (39 เพลง)">
@@ -4078,6 +4150,116 @@
       }));
     }
 
+    // ─── Progressive Offline Details Hydration Helper ───────────
+    async function ensureOfflineDetailsLoaded() {
+      const existing = (typeof OFFLINE_CASE_DETAILS !== 'undefined' && OFFLINE_CASE_DETAILS) || window.OFFLINE_CASE_DETAILS;
+      if (existing && Object.keys(existing).length >= 50) {
+        return existing;
+      }
+      let splashTimeout = null;
+      try {
+        if (typeof injectSplashOverlay === 'function') {
+          splashTimeout = setTimeout(() => { try { injectSplashOverlay(); } catch(_) {} }, 120);
+        }
+        if (window._offlineDetailsReadyPromise) {
+          await Promise.race([
+            window._offlineDetailsReadyPromise,
+            new Promise((res) => setTimeout(res, 25000))
+          ]);
+        }
+      } catch (e) {
+        console.warn('[ExamSim] ensureOfflineDetailsLoaded warning:', e);
+      } finally {
+        if (splashTimeout) clearTimeout(splashTimeout);
+        if (typeof hideSplashOverlay === 'function') {
+          try { hideSplashOverlay(); } catch(_) {}
+        }
+      }
+      return (typeof OFFLINE_CASE_DETAILS !== 'undefined' && OFFLINE_CASE_DETAILS) || window.OFFLINE_CASE_DETAILS || {};
+    }
+    window.ensureOfflineDetailsLoaded = ensureOfflineDetailsLoaded;
+
+    // ─── Wizard Mode & Quick Preset & Alarm Category Helpers ─
+    function syncWizardModeCards(mode, lobbyOp) {
+      const mSolo = document.getElementById('wizard-mode-solo');
+      const mHost = document.getElementById('wizard-mode-host');
+      const mJoin = document.getElementById('wizard-mode-join');
+      [mSolo, mHost, mJoin].forEach(el => { if (el) el.classList.remove('active'); });
+      if (mode === 'solo') {
+        if (mSolo) mSolo.classList.add('active');
+      } else if (lobbyOp === 'join') {
+        if (mJoin) mJoin.classList.add('active');
+      } else {
+        if (mHost) mHost.classList.add('active');
+      }
+    }
+
+    function selectWizardSetupMode(wizardMode) {
+      if (wizardMode === 'solo') {
+        toggleSetupView('solo');
+      } else if (wizardMode === 'host') {
+        toggleSetupView('lobby');
+        selectLobbyOp('create');
+      } else if (wizardMode === 'join') {
+        toggleSetupView('lobby');
+        selectLobbyOp('join');
+      }
+    }
+    window.selectWizardSetupMode = selectWizardSetupMode;
+
+    function applyStandard16StationPreset() {
+      const presets = { clinic: 8, product: 6, sap: 2, rest: 0 };
+      ['clinic', 'product', 'sap', 'rest'].forEach(cat => {
+        const chk = document.getElementById('chk-' + cat);
+        const inp = cat === 'rest'
+          ? document.getElementById('rest-stations-count')
+          : document.getElementById('num-' + cat);
+        const row = document.getElementById('proportion-row-' + cat);
+        const val = presets[cat];
+        if (chk) chk.checked = val > 0;
+        if (inp) {
+          inp.value = val;
+          inp.disabled = val === 0;
+        }
+        if (row) row.classList.toggle('disabled-row', val === 0);
+      });
+      if (typeof syncRestCount === 'function') syncRestCount(0);
+      if (typeof updateProportionSumText === 'function') updateProportionSumText();
+      if (typeof showPleToast === 'function') {
+        showPleToast('เลือกชุดมาตรฐาน 16 สถานี (Clinic 8 : Product 6 : SAP 2) แล้ว', 'success');
+      }
+    }
+    window.applyStandard16StationPreset = applyStandard16StationPreset;
+
+    function syncAlarmCategoryUI(scope, soundVal) {
+      const toggle = document.getElementById(scope + '-alarm-cat-toggle');
+      const sel = document.getElementById(scope + '-alarm-sound-select');
+      if (!toggle || !sel) return;
+      const isStandard = (!soundVal || soundVal === 'school-bell');
+      const cat = isStandard ? 'standard' : 'fun';
+      toggle.querySelectorAll('.alarm-cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      sel.style.display = isStandard ? 'none' : 'block';
+    }
+
+    function setAlarmSoundCategory(scope, cat) {
+      const sel = document.getElementById(scope + '-alarm-sound-select');
+      if (!sel) return;
+      if (cat === 'standard') {
+        sel.value = 'school-bell';
+        syncAlarmCategoryUI(scope, 'school-bell');
+        if (typeof updateRoomAlarmSound === 'function') updateRoomAlarmSound('school-bell');
+      } else {
+        if (sel.value === 'school-bell') {
+          sel.value = 'random';
+        }
+        syncAlarmCategoryUI(scope, sel.value);
+        if (typeof updateRoomAlarmSound === 'function') updateRoomAlarmSound(sel.value);
+      }
+    }
+    window.setAlarmSoundCategory = setAlarmSoundCategory;
+
     // ─── UI: Tab switching Solo ↔ Lobby ───────────────────────
     function toggleSetupView(mode) {
       const soloBtn = document.getElementById('setup-tab-solo-btn');
@@ -4095,6 +4277,7 @@
         if (hostActions) hostActions.style.display = 'none';
         sharedConfig.style.display = 'block';
         SimState.isLobby = false;
+        syncWizardModeCards('solo', SimState.lobbyOp);
       } else {
         soloBtn.className = 'btn btn-secondary';
         lobbyBtn.className = 'btn btn-primary';
@@ -4104,6 +4287,7 @@
         sharedConfig.style.display = isCreate ? 'block' : 'none';
         if (hostActions) hostActions.style.display = isCreate ? 'block' : 'none';
         SimState.isLobby = true;
+        syncWizardModeCards('lobby', SimState.lobbyOp);
       }
     }
 
@@ -4286,6 +4470,7 @@
     function selectLobbyOp(op) {
       SimState.lobbyOp = op;
       toggleLobbyOp(op);
+      if (SimState.isLobby) syncWizardModeCards('lobby', op);
     }
 
     // Toggle Lobby operations: Create Room vs Join Room
@@ -4349,6 +4534,7 @@
         // Focus first OTP box
         setTimeout(() => { const el = document.getElementById('otp-0'); if (el) el.focus(); }, 100);
       }
+      if (SimState.isLobby) syncWizardModeCards('lobby', op);
     }
 
     // Toggle Cohort Capacity Config Visibility (เฉพาะโหมด Cohort Breakouts)
@@ -4882,6 +5068,7 @@
       if (!session || !Array.isArray(session.stations) || session.stations.length === 0) return;
       try {
         showGlobalLoader(true);
+        await ensureOfflineDetailsLoaded();
         SimState.role = 'solo';
         SimState.isLobby = false;
         SimState.isFinishingExam = false;
@@ -4929,6 +5116,8 @@
 
         document.getElementById('exam-setup-view').style.display = 'none';
         document.getElementById('exam-running-view').style.display = 'block';
+        document.body.classList.add('is-exam-running');
+        if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') window.BgmManager.pauseForActivity('exam');
         document.getElementById('exam-lobby-info-bar').style.display = 'none';
         document.querySelector('.exam-layout').style.display = 'flex';
 
@@ -5056,6 +5245,10 @@
         if (soloSelect) soloSelect.value = savedAlarm;
         const lobbySelect = document.getElementById('lobby-alarm-sound-select');
         if (lobbySelect) lobbySelect.value = savedAlarm;
+        if (typeof syncAlarmCategoryUI === 'function') {
+          syncAlarmCategoryUI('solo', savedAlarm);
+          syncAlarmCategoryUI('lobby', savedAlarm);
+        }
       } catch (e) {}
 
       // Check for online exam session recovery (Standard / Cohort Breakout / Carousel Rotation)
@@ -6119,10 +6312,14 @@
         if (stickyHeader) stickyHeader.style.display = 'none';
         
         // Cleanup Station Chat & Unified Tools
+        document.body.classList.remove('is-exam-running');
+        if (window.PleTimerMirror) window.PleTimerMirror.clear();
+        const dockEl = document.getElementById('unified-floating-dock');
+        if (dockEl) dockEl.style.display = 'none';
         if (typeof StationChatController !== 'undefined') {
           StationChatController.cleanupListeners();
           const triggerBtn = document.getElementById('btn-unified-exam-tools') || document.getElementById('btn-toggle-station-chat');
-          if (triggerBtn) triggerBtn.style.display = 'none';
+          if (triggerBtn && !dockEl) triggerBtn.style.display = 'none';
           const menu = document.getElementById('unified-exam-tools-menu');
           if (menu) menu.style.display = 'none';
           const drawer = document.getElementById('station-chat-drawer');
@@ -6714,6 +6911,7 @@
             if (soundSelect && soundSelect.value !== room.alarmSound) {
               soundSelect.value = room.alarmSound;
             }
+            if (typeof syncAlarmCategoryUI === 'function') syncAlarmCategoryUI('lobby', room.alarmSound);
           }
           const soundSelect = document.getElementById('lobby-alarm-sound-select');
           const soundNote = document.getElementById('lobby-sound-role-note');
@@ -6854,6 +7052,8 @@
             }
           }
         } else if (room.status === 'running' || room.status === 'countdown') {
+          document.body.classList.add('is-exam-running');
+          if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') window.BgmManager.pauseForActivity('exam');
           SimState.isFinishingExam = false;
           SimState.isExamFinished = false;
           document.getElementById('lobby-waiting-screen').style.display = 'none';
@@ -7624,6 +7824,7 @@
 
     async function buildStationsFromRoom(room) {
       showGlobalLoader(true);
+      await ensureOfflineDetailsLoaded();
       let fullExamSet = [];
       if (room.examSet && typeof room.examSet === 'string' && room.examSet.length > 0) {
         try {
@@ -7788,20 +7989,20 @@
         readyBtn.style.borderColor = '#10b981';
         readyBtn.style.color = '#ffffff';
         readyBtn.innerHTML = `
-          <div style="display:flex;flex-direction:column;align-items:center;line-height:1.2;">
-            <span style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:0.35rem;">🟢 READY</span>
-            <span style="font-size:0.68rem;opacity:0.9;font-weight:500;">Current Status</span>
+          <div style="display:flex;flex-direction:column;align-items:center;line-height:1.25;">
+            <span style="font-weight:700;font-size:0.92rem;display:flex;align-items:center;gap:0.35rem;">🟢 พร้อมสอบแล้ว</span>
+            <span style="font-size:0.7rem;opacity:0.92;font-weight:500;">กดอีกครั้งหากต้องการเปลี่ยนสถานะ</span>
           </div>
         `;
       } else {
         readyBtn.className = 'btn btn-secondary';
-        readyBtn.style.background = '#ef4444';
-        readyBtn.style.borderColor = '#ef4444';
-        readyBtn.style.color = '#ffffff';
+        readyBtn.style.background = '#FEF3C7';
+        readyBtn.style.borderColor = '#F59E0B';
+        readyBtn.style.color = '#92400E';
         readyBtn.innerHTML = `
-          <div style="display:flex;flex-direction:column;align-items:center;line-height:1.2;">
-            <span style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:0.35rem;">🔴 UNREADY</span>
-            <span style="font-size:0.68rem;opacity:0.9;font-weight:500;">Current Status</span>
+          <div style="display:flex;flex-direction:column;align-items:center;line-height:1.25;">
+            <span style="font-weight:700;font-size:0.92rem;display:flex;align-items:center;gap:0.35rem;">⏳ ยังไม่พร้อม — กดเมื่อพร้อมสอบ</span>
+            <span style="font-size:0.7rem;opacity:0.88;font-weight:500;">เลือกโต๊ะหรือฐานด้านขวาให้เรียบร้อยก่อนกด</span>
           </div>
         `;
       }
@@ -7883,6 +8084,8 @@
       }
 
       showGlobalLoader(true);
+      await ensureOfflineDetailsLoaded();
+      if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') window.BgmManager.pauseForActivity('exam');
       try {
         const firstCase = SimState.stations[0]?.case;
         const firstCaseId = firstCase?.caseId || null;
@@ -8906,7 +9109,9 @@
         localStorage.setItem('ple_ospe_alarm_sound', soloAlarm);
         if (typeof unlockAudioContext === 'function') unlockAudioContext();
         if (window.Scratchpad) Scratchpad.resetAll();
+        if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') window.BgmManager.pauseForActivity('exam');
         showGlobalLoader(true);
+        await ensureOfflineDetailsLoaded();
       
       if (SimState.customExamSet && SimState.customExamSet.length > 0) {
         SimState.stations = [];
@@ -9061,6 +9266,8 @@
       SimState.isFinishingExam = false;
       SimState.isExamFinished = false;
       showGlobalLoader(false);
+      document.body.classList.add('is-exam-running');
+      if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') window.BgmManager.pauseForActivity('exam');
       document.getElementById('exam-setup-view').style.display = 'none';
       document.getElementById('exam-running-view').style.display = 'block';
       document.getElementById('exam-lobby-info-bar').style.display = 'none';
@@ -9547,6 +9754,9 @@
       const displayStr = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
       const timerEl = document.getElementById('exam-timer');
       const stickyBar = document.getElementById('exam-sticky-timer-bar');
+      if (window.PleTimerMirror && typeof window.PleTimerMirror.update === 'function') {
+        window.PleTimerMirror.update(displayStr, SimState.timerValue, SimState.timerRunning);
+      }
       if (timerEl) {
         timerEl.textContent = displayStr;
         timerEl.className = 'time';
@@ -14230,9 +14440,11 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
         this.updateAIToggleUI();
         this.updateAvatarUI();
 
-        // Ensure floating button is visible during active station
+        // Ensure floating dock is visible during active station
+        const dockEl = document.getElementById('unified-floating-dock');
+        if (dockEl) dockEl.style.display = 'flex';
         const triggerBtn = document.getElementById('btn-unified-exam-tools') || document.getElementById('btn-toggle-station-chat');
-        if (triggerBtn) triggerBtn.style.display = 'flex';
+        if (triggerBtn) triggerBtn.style.display = dockEl ? 'inline-flex' : 'flex';
 
         // Update Header Titles
         const titleEl = document.getElementById('st-chat-header-title');
@@ -14866,6 +15078,7 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
     }
 
     function initUnifiedToolsFabDrag() {
+      if (document.getElementById('unified-floating-dock')) return;
       const fab = document.getElementById('btn-unified-exam-tools');
       if (!fab || fab.dataset.dragInit === 'true') return;
       fab.dataset.dragInit = 'true';
@@ -14978,10 +15191,12 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
     function openChatFromMenu() {
       closeUnifiedExamToolsMenu();
       const drawer = document.getElementById('station-chat-drawer');
-      if (!StationChatController.isOpen || (drawer && drawer.style.display === 'none')) {
-        StationChatController.isOpen = false;
-        StationChatController.toggleDrawer();
+      const isVisible = StationChatController.isOpen && drawer && drawer.style.display !== 'none';
+      if (!isVisible && window.innerWidth <= 1024) {
+        if (window.StationDocViewer && typeof window.StationDocViewer.close === 'function') window.StationDocViewer.close();
+        if (window.Scratchpad && typeof window.Scratchpad.close === 'function') window.Scratchpad.close();
       }
+      StationChatController.toggleDrawer();
     }
 
     function closeStationChatDrawer() {
@@ -15918,10 +16133,14 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
       if (typeof cleanupStationRevealsListener === 'function') cleanupStationRevealsListener();
 
       // Cleanup Station Chat & Unified Tools
+      document.body.classList.remove('is-exam-running');
+      if (window.PleTimerMirror) window.PleTimerMirror.clear();
+      const dockEl = document.getElementById('unified-floating-dock');
+      if (dockEl) dockEl.style.display = 'none';
       if (typeof StationChatController !== 'undefined') {
         StationChatController.cleanupListeners();
         const triggerBtn = document.getElementById('btn-unified-exam-tools') || document.getElementById('btn-toggle-station-chat');
-        if (triggerBtn) triggerBtn.style.display = 'none';
+        if (triggerBtn && !dockEl) triggerBtn.style.display = 'none';
         const menu = document.getElementById('unified-exam-tools-menu');
         if (menu) menu.style.display = 'none';
         const drawer = document.getElementById('station-chat-drawer');
@@ -16012,11 +16231,15 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
         if (typeof cleanupStationRevealsListener === 'function') cleanupStationRevealsListener();
 
         // Cleanup Station Chat & Unified Tools
+        document.body.classList.remove('is-exam-running');
+        if (window.PleTimerMirror) window.PleTimerMirror.clear();
+        const dockEl = document.getElementById('unified-floating-dock');
+        if (dockEl) dockEl.style.display = 'none';
         if (typeof StationChatController !== 'undefined') {
           try {
             StationChatController.cleanupListeners();
             const triggerBtn = document.getElementById('btn-unified-exam-tools') || document.getElementById('btn-toggle-station-chat');
-            if (triggerBtn) triggerBtn.style.display = 'none';
+            if (triggerBtn && !dockEl) triggerBtn.style.display = 'none';
             const menu = document.getElementById('unified-exam-tools-menu');
             if (menu) menu.style.display = 'none';
             const drawer = document.getElementById('station-chat-drawer');
@@ -16236,6 +16459,11 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
             }
             const isPassed = isRest ? true : (pct >= 80);
             if (isPassed) passedStations++;
+            if (!isRest && c.caseId && max > 0 && typeof window.saveCaseScoreSummary === 'function') {
+              try {
+                window.saveCaseScoreSummary(c.caseId, earned, max, Array.isArray(checked) ? checked.length : 0);
+              } catch (_) {}
+            }
 
             if (tbody) {
               const tr = document.createElement('tr');
@@ -17822,6 +18050,10 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
       if (soloSelect && soloSelect.value !== soundKey) soloSelect.value = soundKey;
       const lobbySelect = document.getElementById('lobby-alarm-sound-select');
       if (lobbySelect && lobbySelect.value !== soundKey) lobbySelect.value = soundKey;
+      if (typeof syncAlarmCategoryUI === 'function') {
+        syncAlarmCategoryUI('solo', soundKey);
+        syncAlarmCategoryUI('lobby', soundKey);
+      }
 
       if (SimState.roomId && typeof _fbDb !== 'undefined' && SimState.isHost) {
         try {
@@ -18782,8 +19014,9 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
           }
         }
 
+        const isOpenForMyRole = (!isHostUser && ((isExaminerRole && !hasExaminer) || (isParticipantRole && !hasParticipant)));
         const card = document.createElement('div');
-        card.className = 'lobby-breakout-card' + (isMyTable ? ' is-active' : '');
+        card.className = 'lobby-breakout-card' + (isMyTable ? ' is-active' : '') + (isOpenForMyRole && !isMyTable ? ' is-open-slot' : '');
 
         card.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.4rem;margin-bottom:0.4rem;">
@@ -19088,8 +19321,9 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
           }
         }
 
+        const isOpenForMyRole = (!isHostUser && !isRest && ((isExaminer && !hasEx) || (isParticipant && !hasPart)));
         const card = document.createElement('div');
-        card.className = 'circuit-station-card' + (isMyStation ? ' my-station' : '') + (isRest ? ' is-rest' : '');
+        card.className = 'circuit-station-card' + (isMyStation ? ' my-station' : '') + (isRest ? ' is-rest' : '') + (isOpenForMyRole && !isMyStation ? ' is-open-slot' : '');
         card.style.cursor = 'pointer';
         
         card.innerHTML = `
@@ -20446,49 +20680,24 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
   <div id="ple-toast-container" style="position: fixed; top: 1.25rem; right: 1.25rem; z-index: 1000001; display: flex; flex-direction: column; gap: 0.6rem; max-width: 92vw; width: 370px; pointer-events: none;"></div>
 
   <!-- ═══════════════════════════════════════════
-       UNIFIED EXAM ACTION HUB & LIVE DIALOGUE SYSTEM
+       UNIFIED 3-BUTTON COMPACT PILL DOCK
        ═══════════════════════════════════════════ -->
-  <!-- Unified Floating Action Hub -->
-  <button id="btn-unified-exam-tools" class="unified-tools-fab" onclick="toggleUnifiedExamToolsMenu(event)" title="เครื่องมือช่วยสอบ (แชทสถานี / กระดาษทด / เอกสารแนบ)">
-    <span style="font-size: 1.2rem; line-height: 1;">📱</span>
-    <span>Tools</span>
-    <span id="unified-tools-unread-badge" class="st-chat-badge">0</span>
-  </button>
-
-  <!-- Mini Popup Menu Animation -->
-  <div id="unified-exam-tools-menu" class="unified-tools-menu" onclick="event.stopPropagation()">
-    <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 0.2rem 0.5rem 0.1rem; text-transform: uppercase; letter-spacing: 0.04em;">
-      เครื่องมือประจำสถานี
-    </div>
-    <div class="unified-tool-item" onclick="openChatFromMenu()">
-      <span style="font-size: 1.35rem; line-height: 1;">💬</span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between;">
-          <span>แชทสถานี (Station Chat)</span>
-          <span id="menu-chat-unread-badge" class="badge" style="display: none; background: #ef4444; color: #fff; font-size: 0.68rem; padding: 1px 5px; border-radius: 9999px;">0</span>
-        </div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">ซักประวัติคนไข้ / สนทนากับผู้ประเมิน</div>
-      </div>
-    </div>
-    <div class="unified-tool-item" onclick="openScratchpadFromMenu()">
-      <span style="font-size: 1.35rem; line-height: 1;">📝</span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">กระดาษทด (Scratchpad)</div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">วาดรูป เขียนสูตรคำนวณ จดบันทึก และฉลากยา</div>
-      </div>
-    </div>
-    <div id="menu-station-docs-item" class="unified-tool-item" onclick="openStationDocsFromMenu()" style="display: none;">
-      <span style="display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; color: var(--primary); flex-shrink: 0;" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-      </span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;">
-          <span>เอกสารแนบประจำสถานี</span>
-          <span id="menu-docs-count-badge" class="badge" style="background: var(--primary); color: #fff; font-size: 0.68rem; padding: 1px 6px; border-radius: 9999px; font-variant-numeric: tabular-nums;">0</span>
-        </div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">เปิดอ่าน PDF / ภาพประกอบประจำสถานี</div>
-      </div>
-    </div>
+  <div id="unified-floating-dock" class="unified-floating-dock no-print" style="display: none;" role="toolbar" aria-label="เครื่องมือประจำสถานี">
+    <button type="button" id="menu-station-docs-item" class="dock-pill-btn" onclick="openStationDocsFromMenu()" style="display: none;" title="เอกสารแนบประจำสถานี">
+      <span class="dock-pill-icon" aria-hidden="true">📄</span>
+      <span class="dock-pill-label">เอกสารแนบ</span>
+      <span id="menu-docs-count-badge" class="dock-pill-badge">0</span>
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="openScratchpadFromMenu()" title="กระดาษทด / เขียนฉลากยา">
+      <span class="dock-pill-icon" aria-hidden="true">📝</span>
+      <span class="dock-pill-label">กระดาษทด</span>
+    </button>
+    <button type="button" id="btn-unified-exam-tools" class="dock-pill-btn dock-pill-btn-primary" onclick="openChatFromMenu()" title="แชทสถานี (ซักประวัติ / สนทนา)">
+      <span class="dock-pill-icon" aria-hidden="true">💬</span>
+      <span class="dock-pill-label">แชท</span>
+      <span id="unified-tools-unread-badge" class="st-chat-badge">0</span>
+      <span id="menu-chat-unread-badge" style="display: none;">0</span>
+    </button>
   </div>
 
   <!-- Mobile Backdrop Overlay -->

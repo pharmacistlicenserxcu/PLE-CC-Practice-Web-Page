@@ -53,6 +53,7 @@ const AppState = {
     mainGroup: 'All',
     disease: 'All',
     source: 'All',
+    progress: 'All',
     preset: 'All',
     search: ''
   },
@@ -327,6 +328,18 @@ const BgmManager = {
       this.isPlaying = false;
       this.renderWidget();
       this.updateUI();
+
+      // Auto-pause BGM whenever any video/audio element plays on the page
+      if (!this._mediaListenerBound) {
+        this._mediaListenerBound = true;
+        document.addEventListener('play', (ev) => {
+          const t = ev && ev.target;
+          if (!t || t === this.audio) return;
+          if (t.tagName === 'VIDEO' || t.tagName === 'AUDIO') {
+            this.pauseForActivity('media');
+          }
+        }, true);
+      }
     } catch (e) {
       console.warn('BGM Init error:', e);
     }
@@ -355,6 +368,12 @@ const BgmManager = {
       localStorage.setItem('ple_bgm_enabled', 'false');
       this.updateUI();
     } catch (e) {}
+  },
+
+  pauseForActivity(reason) {
+    if (!this.isPlaying) return;
+    this.pause();
+    console.log('[BGM] Auto-paused due to activity:', reason || 'unknown');
   },
 
   toggle() {
@@ -1993,6 +2012,7 @@ function restoreFilterState() {
           AppState.activeFilters.mainGroup = parsed.mainGroup || 'All';
           AppState.activeFilters.disease = parsed.disease || 'All';
           AppState.activeFilters.source = parsed.source || 'All';
+          AppState.activeFilters.progress = parsed.progress || 'All';
           AppState.activeFilters.preset = urlPreset || parsed.preset || 'All';
           AppState.activeFilters.search = urlSearch || parsed.search || '';
         }
@@ -2015,6 +2035,7 @@ function resetAllFilters() {
     mainGroup: 'All',
     disease: 'All',
     source: 'All',
+    progress: 'All',
     preset: 'All',
     search: ''
   };
@@ -2032,6 +2053,9 @@ function resetAllFilters() {
 
   const selectCat = document.getElementById('filter-category');
   if (selectCat) selectCat.value = 'All';
+
+  const selectProgress = document.getElementById('filter-progress');
+  if (selectProgress) selectProgress.value = 'All';
 
   const selectPreset = document.getElementById('filter-preset');
   if (selectPreset) selectPreset.value = 'All';
@@ -2096,6 +2120,7 @@ function updateActiveFilterCountBadge() {
   if (filters.mainGroup && filters.mainGroup !== 'All') count++;
   if (filters.disease && filters.disease !== 'All') count++;
   if (filters.source && filters.source !== 'All') count++;
+  if (filters.progress && filters.progress !== 'All') count++;
   if (filters.preset && filters.preset !== 'All') count++;
 
   if (badge) {
@@ -2155,9 +2180,129 @@ function parseDiseaseTags(str) {
 }
 window.parseDiseaseTags = parseDiseaseTags;
 
+function getCaseScoreSummaryMap() {
+  try {
+    const raw = localStorage.getItem('ospe_case_score_summary');
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveCaseScoreSummary(caseId, currentScore, totalScore, checkedCount) {
+  if (!caseId) return;
+  try {
+    const map = getCaseScoreSummaryMap();
+    const tot = parseFloat(totalScore) || 0;
+    const cur = parseFloat(currentScore) || 0;
+    const chk = parseInt(checkedCount, 10) || 0;
+    if (chk === 0 && cur === 0) {
+      delete map[caseId];
+    } else {
+      const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : null;
+      map[caseId] = {
+        pct: pct,
+        currentScore: cur,
+        totalScore: tot,
+        checkedCount: chk,
+        passed: pct !== null && pct >= 80,
+        updatedAt: Date.now()
+      };
+    }
+    safeSetLocalStorage('ospe_case_score_summary', JSON.stringify(map));
+  } catch (e) {}
+}
+window.saveCaseScoreSummary = saveCaseScoreSummary;
+
+function getCasePracticeStatus(caseId) {
+  if (!caseId) return { status: 'not_started', pct: null, checkedCount: 0, passed: false };
+  const summaryMap = getCaseScoreSummaryMap();
+  const s = summaryMap[caseId];
+  const progressArr = (AppState.checklistProgress && AppState.checklistProgress[caseId]) || [];
+  if (s && (s.checkedCount > 0 || s.currentScore > 0)) {
+    return {
+      status: s.passed ? 'passed' : 'in_progress',
+      pct: s.pct,
+      checkedCount: s.checkedCount || progressArr.length,
+      passed: Boolean(s.passed)
+    };
+  }
+  if (progressArr.length > 0) {
+    return { status: 'in_progress', pct: null, checkedCount: progressArr.length, passed: false };
+  }
+  return { status: 'not_started', pct: null, checkedCount: 0, passed: false };
+}
+window.getCasePracticeStatus = getCasePracticeStatus;
+
+function renderActiveFilterChips() {
+  const wrap = document.getElementById('active-filter-chips');
+  if (!wrap) return;
+  const f = AppState.activeFilters || {};
+  const chips = [];
+  const progressLabels = {
+    not_started: 'ยังไม่เคยทำ',
+    not_passed: 'ทำค้างไว้ / ยังไม่ผ่าน 80%',
+    passed: 'ผ่านเกณฑ์แล้ว (≥ 80%)'
+  };
+  if (f.search && f.search.trim()) chips.push({ key: 'search', label: `ค้นหา: ${f.search.trim()}` });
+  if (f.category && f.category !== 'All') chips.push({ key: 'category', label: `หมวด: ${f.category}` });
+  if (f.mainGroup && f.mainGroup !== 'All') chips.push({ key: 'mainGroup', label: `กลุ่ม: ${f.mainGroup}` });
+  if (f.disease && f.disease !== 'All') chips.push({ key: 'disease', label: `หัวข้อ: ${f.disease}` });
+  if (f.source && f.source !== 'All') chips.push({ key: 'source', label: `แหล่งที่มา: ${f.source}` });
+  if (f.progress && f.progress !== 'All') chips.push({ key: 'progress', label: `สถานะ: ${progressLabels[f.progress] || f.progress}` });
+  if (f.preset && f.preset !== 'All') {
+    const sel = document.getElementById('filter-preset');
+    const optText = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : f.preset;
+    chips.push({ key: 'preset', label: `แนะนำ: ${optText}` });
+  }
+
+  if (chips.length === 0) {
+    wrap.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+
+  wrap.style.display = 'flex';
+  wrap.innerHTML = chips.map(ch => `
+    <span class="active-filter-chip">
+      <span>${escapeHtml(ch.label)}</span>
+      <button type="button" onclick="removeSingleFilter('${ch.key}')" aria-label="ลบตัวกรอง ${escapeHtml(ch.label)}">×</button>
+    </span>
+  `).join('') + (chips.length >= 2 ? `<button type="button" class="active-filter-clear-all" onclick="resetAllFilters()">ล้างทั้งหมด</button>` : '');
+}
+window.renderActiveFilterChips = renderActiveFilterChips;
+
+function removeSingleFilter(key) {
+  if (!AppState.activeFilters) return;
+  if (key === 'search') {
+    AppState.activeFilters.search = '';
+    const inp = document.getElementById('search-case');
+    if (inp) inp.value = '';
+  } else if (key === 'category') {
+    AppState.activeFilters.category = 'All';
+    AppState.activeFilters.mainGroup = 'All';
+    AppState.activeFilters.disease = 'All';
+    const el = document.getElementById('filter-category');
+    if (el) el.value = 'All';
+  } else if (key === 'mainGroup') {
+    AppState.activeFilters.mainGroup = 'All';
+    AppState.activeFilters.disease = 'All';
+  } else {
+    AppState.activeFilters[key] = key === 'search' ? '' : 'All';
+    const idMap = { disease: 'filter-disease', source: 'filter-source', progress: 'filter-progress', preset: 'filter-preset' };
+    const el = idMap[key] ? document.getElementById(idMap[key]) : null;
+    if (el) el.value = 'All';
+  }
+  saveFilterState();
+  renderFilterSelectOptions();
+  applyFilters();
+  renderCaseList();
+}
+window.removeSingleFilter = removeSingleFilter;
+
 function applyFilters() {
   let list = Array.isArray(AppState.cases) ? [...AppState.cases] : [];
-  const { category, mainGroup, disease, source, preset, search } = AppState.activeFilters;
+  const { category, mainGroup, disease, source, progress, preset, search } = AppState.activeFilters;
   
   if (category && category !== 'All') {
     list = list.filter(c => c && c.category === category);
@@ -2184,6 +2329,17 @@ function applyFilters() {
       if (!c || !c.source) return false;
       const cNorm = c.source.replace(/^ข้อสอบจริง\s*ปี\s*/, 'ข้อสอบจริง ปี ').replace(/^ข้อสอบจริงปี\s*/, 'ข้อสอบจริง ปี ');
       return cNorm === normSource;
+    });
+  }
+
+  if (progress && progress !== 'All') {
+    list = list.filter(c => {
+      if (!c) return false;
+      const st = getCasePracticeStatus(c.caseId);
+      if (progress === 'passed') return st.status === 'passed';
+      if (progress === 'not_passed') return st.status === 'in_progress';
+      if (progress === 'not_started') return st.status === 'not_started';
+      return true;
     });
   }
 
@@ -2215,6 +2371,11 @@ function applyFilters() {
   
   AppState.filteredCases = list;
   updateActiveFilterCountBadge();
+  renderActiveFilterChips();
+  const libSub = document.getElementById('library-subtitle');
+  if (libSub && Array.isArray(AppState.cases) && AppState.cases.length > 0) {
+    libSub.textContent = `แสดง ${list.length} จาก ${AppState.cases.length} เคส · ค้นหา ติ๊ก Checklist และอ่านเฉลย`;
+  }
   try {
     const navList = list.map(c => c && c.caseId).filter(Boolean);
     sessionStorage.setItem('ple_case_nav_list', JSON.stringify(navList));
@@ -2250,7 +2411,7 @@ function renderFilterSelectOptions() {
   const preservedGroup = groups.has(currentMainGroup) ? currentMainGroup : 'All';
   AppState.activeFilters.mainGroup = preservedGroup;
 
-  selectGroup.innerHTML = '<option value="All">ทุก OSPE Main Group</option>';
+  selectGroup.innerHTML = '<option value="All">ทุกกลุ่มทักษะ</option>';
   groups.forEach(g => {
     const opt = document.createElement('option');
     opt.value = g;
@@ -2279,7 +2440,7 @@ function renderFilterSelectOptions() {
 
     const sortedDiseases = Array.from(diseases).sort((a, b) => a.localeCompare(b, 'th'));
 
-    selectDisease.innerHTML = '<option value="All">ทุกโรค / หัวข้อสอบ</option>';
+    selectDisease.innerHTML = '<option value="All">ทุกโรค / หัวข้อ</option>';
     sortedDiseases.forEach(d => {
       const opt = document.createElement('option');
       opt.value = d;
@@ -2305,7 +2466,7 @@ function renderFilterSelectOptions() {
     const preservedSource = sources.has(normalizedCurrent) ? normalizedCurrent : 'All';
     AppState.activeFilters.source = preservedSource;
 
-    selectSource.innerHTML = '<option value="All">ทุกแหล่งที่มา (All Sources)</option>';
+    selectSource.innerHTML = '<option value="All">ทุกแหล่งที่มา</option>';
     Array.from(sources).sort((a, b) => a.localeCompare(b, 'th')).forEach(s => {
       const opt = document.createElement('option');
       opt.value = s;
@@ -2351,6 +2512,14 @@ function renderCaseList() {
     const lockBadge = isProtected ? `<span class="case-card-tag" style="background: rgba(220, 38, 38, 0.08); color: #dc2626; font-weight: 600; border: 1px solid rgba(220, 38, 38, 0.2);">${lockIconSvg}<span>ข้อสอบลับ</span></span>` : '';
     const durMin = Math.round(parseCaseDurationSec(c) / 60);
     const durationBadge = `<span class="case-card-tag" style="background: rgba(22, 163, 74, 0.08); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.2); font-weight: 500;">${clockIconSvg}<span>${durMin} นาที</span></span>`;
+    const pStatus = typeof getCasePracticeStatus === 'function' ? getCasePracticeStatus(c.caseId) : { status: 'not_started' };
+    let progressBadge = '';
+    if (pStatus.status === 'passed') {
+      progressBadge = `<span class="case-card-tag case-progress-badge is-passed">✓ ผ่านเกณฑ์ ${pStatus.pct}%</span>`;
+    } else if (pStatus.status === 'in_progress') {
+      const label = (pStatus.pct !== null && pStatus.pct !== undefined) ? `กำลังฝึก ${pStatus.pct}%` : `ทำค้างไว้ ${pStatus.checkedCount} ข้อ`;
+      progressBadge = `<span class="case-card-tag case-progress-badge is-progress">◔ ${label}</span>`;
+    }
     const displayTitle = isProtected ? `${c.caseId} (ล็อก)` : c.title;
 
     const card = document.createElement('div');
@@ -2395,6 +2564,7 @@ function renderCaseList() {
     card.innerHTML = `
       <div class="case-card-header">
         <span class="badge badge-${c.category.toLowerCase()}">${c.category}</span>
+        ${progressBadge}
         <span class="case-card-id">${c.caseId}</span>
       </div>
       <h3 class="case-card-title">${escapeHtml(displayTitle)}</h3>
@@ -2770,6 +2940,9 @@ function updateChecklistUI(caseId) {
       }
     }
   }
+  if (typeof saveCaseScoreSummary === 'function') {
+    saveCaseScoreSummary(caseId, currentScore, totalScore, checkedItems.length);
+  }
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -2838,8 +3011,24 @@ function detectCurrentPage() {
     }
 
     if (selectSource) {
+      if (AppState.activeFilters.source) {
+        selectSource.value = AppState.activeFilters.source;
+      }
       selectSource.addEventListener('change', (e) => {
         AppState.activeFilters.source = e.target.value;
+        saveFilterState();
+        applyFilters();
+        renderCaseList();
+      });
+    }
+
+    const selectProgress = document.getElementById('filter-progress');
+    if (selectProgress) {
+      if (AppState.activeFilters.progress) {
+        selectProgress.value = AppState.activeFilters.progress;
+      }
+      selectProgress.addEventListener('change', (e) => {
+        AppState.activeFilters.progress = e.target.value;
         saveFilterState();
         applyFilters();
         renderCaseList();
@@ -3175,14 +3364,16 @@ function injectSplashOverlay() {
   overlay.className = 'db-splash-overlay';
   overlay.innerHTML = `
     <div class="db-splash-card">
-      <div class="db-splash-logo">🥼</div>
+      <div class="db-splash-logo" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+      </div>
       <h2 class="db-splash-title">RxCU OSPE Hub</h2>
       <p class="db-splash-status" id="db-splash-status">กำลังจัดเตรียมคลังข้อสอบและรูปภาพ...</p>
       <div class="db-splash-progress-container">
         <div class="db-splash-progress-bar" id="db-splash-progress"></div>
       </div>
       <div class="db-splash-percentage" id="db-splash-pct">0%</div>
-      <p class="db-splash-hint">ดาวน์โหลดฐานข้อมูลในเครื่อง (1.8 MB)<br>โหลดช้าเฉพาะครั้งแรกเท่านั้น ครั้งถัดไปจะเปิดได้ทันทีผ่านระบบ Cache ⚡</p>
+      <p class="db-splash-hint">กำลังบันทึกคลังข้อสอบลงเครื่องเพื่อให้ใช้งานได้ทันทีแม้ไม่มีอินเทอร์เน็ต<br>โหลดเฉพาะครั้งแรกหรือเมื่อมีอัปเดตเคสใหม่เท่านั้น</p>
     </div>
   `;
   document.body.appendChild(overlay);
@@ -3202,8 +3393,39 @@ function updateSplashProgress(pct, received, total) {
   
   if (statusEl) {
     const receivedMB = (received / (1024 * 1024)).toFixed(2);
-    const totalMB = total ? (total / (1024 * 1024)).toFixed(2) : '1.77';
-    statusEl.textContent = `กำลังโหลดฐานข้อมูล: ${receivedMB} MB / ${totalMB} MB`;
+    const totalText = total ? `${(total / (1024 * 1024)).toFixed(2)} MB` : 'คลังออฟไลน์';
+    statusEl.textContent = `กำลังโหลดฐานข้อมูล: ${receivedMB} MB / ${totalText}`;
+  }
+
+  const bgBar = document.getElementById('db-bg-sync-bar');
+  const bgFill = document.getElementById('db-bg-sync-fill');
+  const bgText = document.getElementById('db-bg-sync-text');
+  if (bgBar) {
+    if (bgFill) bgFill.style.width = `${pct}%`;
+    if (bgText) bgText.textContent = `กำลังเตรียมคลังข้อสอบออฟไลน์ในเบื้องหลัง ${pct}%`;
+  }
+}
+
+function showBackgroundSyncBar() {
+  if (document.getElementById('db-bg-sync-bar') || !document.body) return;
+  const bar = document.createElement('div');
+  bar.id = 'db-bg-sync-bar';
+  bar.className = 'db-bg-sync-bar no-print';
+  bar.innerHTML = `
+    <div class="db-bg-sync-inner">
+      <span class="db-bg-sync-dot"></span>
+      <span id="db-bg-sync-text">กำลังซิงก์คลังข้อสอบออฟไลน์เบื้องหลัง...</span>
+    </div>
+    <div class="db-bg-sync-track"><div id="db-bg-sync-fill" class="db-bg-sync-fill"></div></div>
+  `;
+  document.body.appendChild(bar);
+}
+
+function hideBackgroundSyncBar() {
+  const bar = document.getElementById('db-bg-sync-bar');
+  if (bar && bar.parentNode) {
+    bar.classList.add('is-done');
+    setTimeout(() => { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 350);
   }
 }
 
@@ -3219,7 +3441,16 @@ function hideSplashOverlay() {
   }, 400);
 }
 
+let _offlineDetailsResolve = null;
+window._offlineDetailsReadyPromise = new Promise((resolve) => { _offlineDetailsResolve = resolve; });
+
 async function loadOfflineDetailsWithProgress() {
+  const resolveReady = () => {
+    if (typeof _offlineDetailsResolve === 'function') {
+      _offlineDetailsResolve(window.OFFLINE_CASE_DETAILS || {});
+      _offlineDetailsResolve = null;
+    }
+  };
   // 0. หากมี OFFLINE_CASE_DETAILS ใน Memory จากไฟล์ script อยู่แล้ว และมีเคสสมบูรณ์ -> ใช้ทันที 0ms ไม่ต้องดาวน์โหลดซ้ำ!
   const inMemDetails = (typeof OFFLINE_CASE_DETAILS !== 'undefined' && OFFLINE_CASE_DETAILS) || window.OFFLINE_CASE_DETAILS;
   const expectedTotal = (typeof OFFLINE_DATA !== 'undefined' && OFFLINE_DATA.cases) ? OFFLINE_DATA.cases.length : 100;
@@ -3230,6 +3461,8 @@ async function loadOfflineDetailsWithProgress() {
     console.log(`[Database Preloader] OFFLINE_CASE_DETAILS is ready in memory (${Object.keys(inMemDetails).length} cases). 0ms instant load!`);
     mergeOfflineDetails();
     hideSplashOverlay();
+    hideBackgroundSyncBar();
+    resolveReady();
     try {
       const targetVersion = (typeof OFFLINE_DATA !== 'undefined' && OFFLINE_DATA.version) ? OFFLINE_DATA.version : DB_VERSION_STR;
       localStorage.setItem('ospe_db_version', targetVersion);
@@ -3253,6 +3486,8 @@ async function loadOfflineDetailsWithProgress() {
         window.OFFLINE_CASE_DETAILS = allDetails;
         console.log('[Database Preloader] All cases retrieved instantly from IndexedDB cache (0ms).');
         mergeOfflineDetails();
+        hideBackgroundSyncBar();
+        resolveReady();
         return;
       } else {
         console.warn(`[Database Preloader] Partial or corrupt cache detected in IndexedDB (${allDetails ? Object.keys(allDetails).length : 0} cases). Re-syncing full database...`);
@@ -3285,7 +3520,7 @@ async function loadOfflineDetailsWithProgress() {
       console.log('[Database Preloader] Valid cache loaded instantly (0ms); updating new cases in background...');
     }
     
-    // 2) แสดง Splash Overlay เฉพาะเมื่อ "ไม่มีแคชเลยสักเคส" และ "อยู่หน้า case-viewer" เท่านั้น
+    // 2) แสดง Splash Overlay เฉพาะเมื่อ "ไม่มีแคชเลยสักเคส" และ "อยู่หน้า case-viewer" เท่านั้น (หน้าอื่นใช้ Non-blocking slim bar)
     const isViewer = window.location.pathname.includes('case-viewer');
     const shouldShowSplash = (!existingDetails || Object.keys(existingDetails).length === 0) && isViewer;
     
@@ -3294,13 +3529,16 @@ async function loadOfflineDetailsWithProgress() {
       showOverlayTimeout = setTimeout(() => {
         injectSplashOverlay();
       }, 150);
+    } else {
+      showBackgroundSyncBar();
     }
     
     // 3) ดาวน์โหลดไฟล์รายละเอียดเวอร์ชันใหม่
     const response = await fetch(url + '?v=' + encodeURIComponent(targetVersion));
     if (!response.ok) throw new Error('Network response was not ok');
     
-    const contentLength = +response.headers.get('Content-Length') || 28000000;
+    const headerLen = response.headers.get('Content-Length');
+    const contentLength = headerLen ? +headerLen : 16500000;
     const reader = response.body.getReader();
     
     let receivedLength = 0;
@@ -3312,11 +3550,9 @@ async function loadOfflineDetailsWithProgress() {
       chunks.push(value);
       receivedLength += value.length;
       
-      if (shouldShowSplash) {
-        let pct = Math.round((receivedLength / contentLength) * 100);
-        if (pct > 99) pct = 99;
-        updateSplashProgress(pct, receivedLength, contentLength);
-      }
+      let pct = Math.round((receivedLength / contentLength) * 100);
+      if (pct > 99) pct = 99;
+      updateSplashProgress(pct, receivedLength, headerLen ? contentLength : 0);
     }
     
     // รวมเศษส่วนของไบต์
@@ -3352,6 +3588,8 @@ async function loadOfflineDetailsWithProgress() {
     mergeOfflineDetails();
     if (showOverlayTimeout) clearTimeout(showOverlayTimeout);
     hideSplashOverlay();
+    hideBackgroundSyncBar();
+    resolveReady();
     
     // ส่งอีเวนต์แจ้งเตือนหน้าอื่นว่าแคชเวอร์ชันใหม่พร้อมสมบูรณ์แล้ว
     window.dispatchEvent(new CustomEvent('offlineDetailsReady', { detail: { version: targetVersion } }));
@@ -3368,6 +3606,9 @@ async function loadOfflineDetailsWithProgress() {
       script.onerror = resolve;
       document.head.appendChild(script);
     });
+    hideSplashOverlay();
+    hideBackgroundSyncBar();
+    resolveReady();
   }
 }
 
@@ -5372,6 +5613,7 @@ const StationDocViewer = (function() {
             <span style="font-size:1.1rem;">📄</span>
             <span class="doc-drawer-title" id="doc-drawer-active-title">เอกสารแนบ</span>
             <span class="doc-drawer-stepper-badge" id="doc-drawer-stepper-text">1 / 1</span>
+            <span class="mini-timer-mirror" id="doc-drawer-mini-timer" style="display:none;" aria-live="off">04:00</span>
           </div>
           <div class="doc-drawer-actions">
             <button type="button" class="doc-drawer-btn" id="doc-drawer-prev-btn" title="เอกสารก่อนหน้า (◀)">◀</button>
@@ -5762,6 +6004,13 @@ const StationDocViewer = (function() {
   function open(index = 0) {
     ensureDomElements();
     if (_attachments.length === 0) return;
+    if (window.innerWidth <= 1024) {
+      if (window.Scratchpad && typeof window.Scratchpad.close === 'function') window.Scratchpad.close();
+      const chatDrawer = document.getElementById('station-chat-drawer');
+      if (chatDrawer && chatDrawer.style.display === 'flex' && typeof window.toggleStationChatDrawer === 'function') {
+        window.toggleStationChatDrawer();
+      }
+    }
     _currentIndex = Math.max(0, Math.min(index, _attachments.length - 1));
     _isOpen = true;
 
@@ -5900,6 +6149,38 @@ const StationDocViewer = (function() {
 // Export globally
 if (typeof window !== 'undefined') {
   window.StationDocViewer = StationDocViewer;
+
+  window.PleTimerMirror = {
+    update(timeStr, remainSec, isRunning) {
+      const isUrgent = Boolean(isRunning && remainSec > 0 && remainSec <= 30);
+      const isCrit = Boolean(remainSec === 0);
+      ['sp-mini-timer', 'doc-drawer-mini-timer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = 'inline-flex';
+        el.textContent = timeStr || '04:00';
+        el.classList.toggle('is-urgent', isUrgent);
+        el.classList.toggle('is-zero', isCrit);
+      });
+      const spPanel = document.getElementById('scratchpad-panel');
+      if (spPanel) spPanel.classList.toggle('timer-warning-urgent', isUrgent);
+      const docDrawer = document.getElementById('station-doc-viewer-drawer');
+      if (docDrawer) docDrawer.classList.toggle('timer-warning-urgent', isUrgent);
+    },
+    clear() {
+      ['sp-mini-timer', 'doc-drawer-mini-timer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = 'none';
+          el.classList.remove('is-urgent', 'is-zero');
+        }
+      });
+      const spPanel = document.getElementById('scratchpad-panel');
+      if (spPanel) spPanel.classList.remove('timer-warning-urgent');
+      const docDrawer = document.getElementById('station-doc-viewer-drawer');
+      if (docDrawer) docDrawer.classList.remove('timer-warning-urgent');
+    }
+  };
 }
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = StationDocViewer;

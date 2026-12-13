@@ -140,6 +140,9 @@
       fab.className = 'scratchpad-fab no-print';
       fab.setAttribute('title', 'กระดาษทด (Scratchpad)');
       fab.setAttribute('type', 'button');
+      if (document.getElementById('unified-floating-dock') || document.getElementById('btn-unified-exam-tools')) {
+        fab.style.display = 'none';
+      }
       fab.innerHTML = `
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
         <span class="scratchpad-fab-text">กระดาษทด</span>
@@ -179,6 +182,7 @@
           <div class="sp-header-left">
             <span class="sp-drag-indicator" title="แถบจับย้ายตำแหน่ง">⋮⋮</span>
             <span class="sp-title" id="sp-station-title">กระดาษทด</span>
+            <span class="mini-timer-mirror" id="sp-mini-timer" style="display:none;" aria-live="off">04:00</span>
           </div>
 
           <!-- Mode Tabs -->
@@ -1507,6 +1511,16 @@
      */
     open: function (stationKey, stationLabel, initialTab) {
       if (!this.initialized) this.init();
+
+      if (window.innerWidth <= 1024) {
+        if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
+          window.StationDocViewer.close();
+        }
+        const chatDrawer = document.getElementById('station-chat-drawer');
+        if (chatDrawer && chatDrawer.style.display === 'flex' && typeof window.toggleStationChatDrawer === 'function') {
+          window.toggleStationChatDrawer();
+        }
+      }
 
       if (this._resizeTimer) {
         clearTimeout(this._resizeTimer);

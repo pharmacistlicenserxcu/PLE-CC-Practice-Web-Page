@@ -1666,6 +1666,7 @@
           <div style="display: flex; align-items: center; gap: 6px;">
             <button type="button" id="viewer-sticky-timer-btn" class="btn btn-primary" onclick="toggleViewerTimer()" style="min-height: 38px; padding: 0 16px; font-size: 0.88rem; font-weight: 700; background: #0E7490; border-color: #0E7490; border-radius: 9999px; color: #FFFFFF;">▶ เริ่มจับเวลา</button>
             <button type="button" class="btn" onclick="resetViewerTimer()" title="รีเซ็ตเวลา" style="width: 38px; height: 38px; min-height: 38px; padding: 0; font-size: 1.1rem; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">↻</button>
+            <button type="button" id="btn-expand-viewer-card" class="btn btn-secondary" onclick="setViewerCompactMode(false)" style="display: none; min-height: 36px; padding: 0 12px; font-size: 0.8rem; font-weight: 600; border-radius: 9999px;">ตั้งค่าโหมด ▾</button>
           </div>
         </div>
       </div>
@@ -1836,18 +1837,33 @@
 
           <!-- Checklist section (no-print) -->
           <div id="checklist-and-notes-section" class="no-print">
-            <!-- Checklist Group Header with Reset Icon -->
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <!-- Checklist Group Header with Blind Practice Toggle & Reset Icon -->
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
               <h3 class="viewer-section-title accent-success" style="margin: 0;">
                 รายการทักษะประเมิน
               </h3>
-              <button type="button" class="btn btn-ghost" id="btn-reset-case-checklist" onclick="resetChecklistProgress()" title="รีเซ็ตการติ๊ก Checklist (ล้างคะแนนข้อนี้)" aria-label="รีเซ็ตการติ๊ก Checklist" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.color='var(--primary)'; this.style.borderColor='var(--primary)';" onmouseout="this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border)';">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-              </button>
+              <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <button type="button" id="btn-blind-checklist-toggle" class="btn-blind-toggle" onclick="toggleBlindChecklistMode()" title="เบลอเกณฑ์ Checklist ขณะจับเวลาฝึกคนเดียว">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  <span id="blind-checklist-btn-label">ซ่อนโพยขณะจับเวลา</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-reset-case-checklist" onclick="resetChecklistProgress()" title="รีเซ็ตการติ๊ก Checklist (ล้างคะแนนข้อนี้)" aria-label="รีเซ็ตการติ๊ก Checklist" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; transition: all 0.2s;" onmouseover="this.style.color='var(--primary)'; this.style.borderColor='var(--primary)';" onmouseout="this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border)';">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+              </div>
             </div>
             
-            <div class="checklist-container" id="checklist-items-container">
-              <!-- Filled dynamically by JS -->
+            <div class="checklist-blind-wrapper" id="checklist-blind-wrapper">
+              <div class="checklist-container" id="checklist-items-container">
+                <!-- Filled dynamically by JS -->
+              </div>
+              <div id="blind-checklist-overlay" class="blind-checklist-overlay" style="display: none;">
+                <div class="blind-overlay-card">
+                  <div class="blind-overlay-title">โหมดฝึกคิดเองกำลังทำงาน</div>
+                  <p class="blind-overlay-desc">Checklist ถูกเบลอไว้ชั่วคราวระหว่างจับเวลา และจะเปิดอัตโนมัติเมื่อหยุดหรือหมดเวลา</p>
+                  <button type="button" class="btn btn-secondary" onclick="revealBlindChecklistNow()" style="font-size: 0.82rem; padding: 0.45rem 1rem;">เปิดดู Checklist ตอนนี้</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3427,6 +3443,11 @@
         resetViewerTimer();
       }
 
+      // Sync blind checklist toggle visibility (Solo only)
+      const blindBtn = document.getElementById('btn-blind-checklist-toggle');
+      if (blindBtn) blindBtn.style.display = (role === 'solo') ? 'inline-flex' : 'none';
+      if (typeof syncBlindChecklistState === 'function') syncBlindChecklistState();
+
       // Re-render scenario to reflect examiner keys vs interactive student blanks
       if (AppState.currentCase) {
         const c = AppState.currentCase;
@@ -3545,9 +3566,55 @@
     }
     window.renderTimerIntervalTicks = renderTimerIntervalTicks;
 
+    function isBlindChecklistEnabled() {
+      try { return localStorage.getItem('ple_blind_practice_enabled') === 'true'; } catch (e) { return false; }
+    }
+
+    function toggleBlindChecklistMode() {
+      const next = !isBlindChecklistEnabled();
+      try { localStorage.setItem('ple_blind_practice_enabled', next ? 'true' : 'false'); } catch (e) {}
+      syncBlindChecklistState();
+    }
+    window.toggleBlindChecklistMode = toggleBlindChecklistMode;
+
+    function revealBlindChecklistNow() {
+      try { localStorage.setItem('ple_blind_practice_enabled', 'false'); } catch (e) {}
+      syncBlindChecklistState();
+    }
+    window.revealBlindChecklistNow = revealBlindChecklistNow;
+
+    function syncBlindChecklistState() {
+      const enabled = isBlindChecklistEnabled();
+      const shouldMask = Boolean(enabled && currentRole === 'solo' && viewerTimerRunning && viewerTimerVal > 0);
+      const listEl = document.getElementById('checklist-items-container');
+      const overlayEl = document.getElementById('blind-checklist-overlay');
+      const btn = document.getElementById('btn-blind-checklist-toggle');
+      const lbl = document.getElementById('blind-checklist-btn-label');
+      if (listEl) listEl.classList.toggle('is-blind-masked', shouldMask);
+      if (overlayEl) overlayEl.style.display = shouldMask ? 'flex' : 'none';
+      if (btn) btn.classList.toggle('active', enabled);
+      if (lbl) lbl.textContent = enabled ? 'ซ่อนโพย: เปิดอยู่' : 'ซ่อนโพยขณะจับเวลา';
+    }
+    window.syncBlindChecklistState = syncBlindChecklistState;
+
+    function setViewerCompactMode(compact) {
+      const card = document.getElementById('viewer-unified-card');
+      const stickyBar = document.getElementById('viewer-sticky-timer-bar');
+      const expandBtn = document.getElementById('btn-expand-viewer-card');
+      if (card) card.classList.toggle('is-compact-collapsed', Boolean(compact));
+      if (stickyBar) stickyBar.classList.toggle('is-pinned-compact', Boolean(compact));
+      if (expandBtn) expandBtn.style.display = compact ? 'inline-flex' : 'none';
+    }
+    window.setViewerCompactMode = setViewerCompactMode;
+
     function startViewerTimer() {
       if (viewerTimerInterval) clearInterval(viewerTimerInterval);
       viewerTimerRunning = true;
+      if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') {
+        window.BgmManager.pauseForActivity('timer');
+      }
+      setViewerCompactMode(true);
+      syncBlindChecklistState();
       const timerBtn = document.getElementById('viewer-timer-btn');
       if (timerBtn) timerBtn.textContent = '⏸ พักการจับเวลา';
       const stickyBtn = document.getElementById('viewer-sticky-timer-btn');
@@ -3564,6 +3631,7 @@
         if (viewerTimerVal <= 0) {
           clearInterval(viewerTimerInterval);
           viewerTimerRunning = false;
+          syncBlindChecklistState();
           const tBtn = document.getElementById('viewer-timer-btn');
           if (tBtn) tBtn.textContent = '▶ เริ่มใหม่';
           const sBtn = document.getElementById('viewer-sticky-timer-btn');
@@ -3632,6 +3700,10 @@
         startViewerTimer();
       } else {
         viewerTimerRunning = !viewerTimerRunning;
+        if (viewerTimerRunning && window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') {
+          window.BgmManager.pauseForActivity('timer');
+        }
+        syncBlindChecklistState();
         const btnLabel = viewerTimerRunning ? '⏸ พักการจับเวลา' : '▶ เล่นตัวจับเวลาต่อ';
         const timerBtn = document.getElementById('viewer-timer-btn');
         if (timerBtn) timerBtn.textContent = btnLabel;
@@ -3647,12 +3719,15 @@
         viewerTimerInterval = null;
       }
       viewerTimerRunning = false;
+      syncBlindChecklistState();
     }
 
     function resetViewerTimer() {
       stopViewerTimer();
+      setViewerCompactMode(false);
       viewerTimerVal = viewerTimerTotalDuration || 240;
       updateViewerTimerDisplay();
+      if (window.PleTimerMirror) window.PleTimerMirror.clear();
       const timerBtn = document.getElementById('viewer-timer-btn');
       if (timerBtn) timerBtn.textContent = '▶ เริ่มจับเวลา';
       const stickyBtn = document.getElementById('viewer-sticky-timer-btn');
@@ -3744,6 +3819,10 @@
         stickyStatus.style.color = statusColor;
         stickyStatus.style.backgroundColor = statusBg;
         stickyStatus.style.borderColor = statusBorder;
+      }
+
+      if (window.PleTimerMirror && (viewerTimerRunning || viewerTimerVal < (viewerTimerTotalDuration || 240))) {
+        window.PleTimerMirror.update(display, viewerTimerVal, viewerTimerRunning);
       }
     }
 
@@ -4232,47 +4311,22 @@
   <!-- ═══════════════════════════════════════════
        UNIFIED EXAM ACTION HUB & LIVE STATION CHAT (CASE VIEWER)
        ═══════════════════════════════════════════ -->
-  <!-- Unified Floating Action Hub -->
-  <button id="btn-unified-exam-tools" class="unified-tools-fab" onclick="toggleUnifiedExamToolsMenu(event)" title="เครื่องมือประจำเคส (แชทสถานี / กระดาษทด / เอกสารแนบ)">
-    <span style="font-size: 1.2rem; line-height: 1;">📱</span>
-    <span>Tools</span>
-    <span id="unified-tools-unread-badge" class="st-chat-badge">0</span>
-  </button>
-
-  <!-- Mini Popup Menu Animation -->
-  <div id="unified-exam-tools-menu" class="unified-tools-menu" onclick="event.stopPropagation()">
-    <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 0.2rem 0.5rem 0.1rem; text-transform: uppercase; letter-spacing: 0.04em;">
-      เครื่องมือประจำสถานีเคสนี้
-    </div>
-    <div class="unified-tool-item" onclick="openChatFromMenu()">
-      <span style="font-size: 1.35rem; line-height: 1;">💬</span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between;">
-          <span>แชทสถานี (Station Chat)</span>
-          <span id="menu-chat-unread-badge" class="badge" style="display: none; background: #ef4444; color: #fff; font-size: 0.68rem; padding: 1px 5px; border-radius: 9999px;">0</span>
-        </div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">ถามตอบ AI Guru / ซักประวัติคนไข้จำลอง</div>
-      </div>
-    </div>
-    <div class="unified-tool-item" onclick="openScratchpadFromMenu()">
-      <span style="font-size: 1.35rem; line-height: 1;">📝</span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary);">กระดาษทด (Scratchpad)</div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">วาดรูป เขียนสูตรคำนวณ จดบันทึก และฉลากยา</div>
-      </div>
-    </div>
-    <div id="menu-station-docs-item" class="unified-tool-item" onclick="openStationDocsFromMenu()" style="display: none;">
-      <span style="display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; color: var(--primary); flex-shrink: 0;" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-      </span>
-      <div style="flex: 1;">
-        <div style="font-weight: 700; font-size: 0.88rem; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;">
-          <span>เอกสารแนบประจำสถานี</span>
-          <span id="menu-docs-count-badge" class="badge" style="background: var(--primary); color: #fff; font-size: 0.68rem; padding: 1px 6px; border-radius: 9999px; font-variant-numeric: tabular-nums;">0</span>
-        </div>
-        <div style="font-size: 0.73rem; color: var(--text-secondary); margin-top: 1px;">เปิดอ่าน PDF / ภาพประกอบประจำสถานี</div>
-      </div>
-    </div>
+  <!-- Unified Compact Pill Dock (Docs | Scratchpad | Station Chat) -->
+  <div id="unified-floating-dock" class="unified-floating-dock no-print" role="toolbar" aria-label="เครื่องมือประจำสถานี">
+    <button type="button" id="menu-station-docs-item" class="dock-pill-btn dock-btn-docs" onclick="openStationDocsFromMenu()" style="display: none;" title="เปิดอ่านเอกสารแนบประจำสถานี">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>เอกสาร</span>
+      <span id="menu-docs-count-badge" class="dock-count-badge">0</span>
+    </button>
+    <button type="button" id="dock-btn-scratchpad" class="dock-pill-btn dock-btn-scratchpad" onclick="openScratchpadFromMenu()" title="เปิดกระดาษทด / ฉลากยา">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>กระดาษทด</span>
+    </button>
+    <button type="button" id="dock-btn-chat" class="dock-pill-btn dock-btn-chat" onclick="openChatFromMenu()" title="เปิดแชทสถานี / AI Guru">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>แชท</span>
+      <span id="unified-tools-unread-badge" class="st-chat-badge">0</span>
+    </button>
   </div>
 
   <!-- Mobile Backdrop Overlay -->

@@ -1699,6 +1699,14 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
           backdrop.style.display = (this.isOpen && window.innerWidth <= 768) ? 'block' : 'none';
         }
         if (this.isOpen) {
+          if (window.innerWidth <= 1024) {
+            if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
+              window.StationDocViewer.close();
+            }
+            if (window.Scratchpad && typeof window.Scratchpad.close === 'function') {
+              window.Scratchpad.close();
+            }
+          }
           if (window.innerWidth <= 768) {
             drawer.style.left = '';
             drawer.style.top = '';
@@ -1787,6 +1795,9 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
   };
 
   window.toggleStationVoiceMic = function () {
+    if (window.BgmManager && typeof window.BgmManager.pauseForActivity === 'function') {
+      window.BgmManager.pauseForActivity('voice');
+    }
     StationChatController.toggleVoiceMic();
   };
 
@@ -1989,10 +2000,8 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
   };
 
   window.openChatFromMenu = function () {
-    window.closeUnifiedExamToolsMenu();
-    if (!StationChatController.isOpen) {
-      StationChatController.toggleDrawer();
-    }
+    if (typeof window.closeUnifiedExamToolsMenu === 'function') window.closeUnifiedExamToolsMenu();
+    StationChatController.toggleDrawer();
   };
 
   window.openScratchpadFromMenu = function () {

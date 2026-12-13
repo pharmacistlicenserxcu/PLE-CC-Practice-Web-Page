@@ -8734,6 +8734,10 @@ body.is-exam-running .mobile-nav-toggle-btn {
 .viewer-unified-card.is-compact-collapsed {
   display: none !important;
 }
+.viewer-sticky-timer-bar.is-pinned-compact {
+  display: flex !important;
+  flex-wrap: wrap;
+}
 .btn-blind-toggle {
   display: inline-flex;
   align-items: center;
@@ -8758,7 +8762,8 @@ body.is-exam-running .mobile-nav-toggle-btn {
 .checklist-blind-wrapper {
   position: relative;
 }
-.checklist-blind-wrapper.is-blind-masked .checklist-container {
+.checklist-blind-wrapper.is-blind-masked .checklist-container,
+.checklist-container.is-blind-masked {
   filter: blur(7px);
   opacity: 0.25;
   pointer-events: none;

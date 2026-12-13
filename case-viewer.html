@@ -415,8 +415,10 @@
       animation: fadeIn 0.2s ease;
     }
 
-    .viewer-sticky-timer-bar.is-stuck {
+    .viewer-sticky-timer-bar.is-stuck,
+    .viewer-sticky-timer-bar.is-pinned-compact {
       display: flex;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 991px) {
@@ -3587,9 +3589,11 @@
       const enabled = isBlindChecklistEnabled();
       const shouldMask = Boolean(enabled && currentRole === 'solo' && viewerTimerRunning && viewerTimerVal > 0);
       const listEl = document.getElementById('checklist-items-container');
+      const wrapEl = document.getElementById('checklist-blind-wrapper');
       const overlayEl = document.getElementById('blind-checklist-overlay');
       const btn = document.getElementById('btn-blind-checklist-toggle');
       const lbl = document.getElementById('blind-checklist-btn-label');
+      if (wrapEl) wrapEl.classList.toggle('is-blind-masked', shouldMask);
       if (listEl) listEl.classList.toggle('is-blind-masked', shouldMask);
       if (overlayEl) overlayEl.style.display = shouldMask ? 'flex' : 'none';
       if (btn) btn.classList.toggle('active', enabled);

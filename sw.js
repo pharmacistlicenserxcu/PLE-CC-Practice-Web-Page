@@ -70,7 +70,8 @@ self.addEventListener('fetch', event => {
     url.hostname.includes('gstatic.com') ||
     url.hostname.includes('firebaseapp.com') ||
     url.hostname.includes('drive.google.com') ||
-    url.hostname.includes('lh3.googleusercontent.com')
+    url.hostname.includes('lh3.googleusercontent.com') ||
+    url.hostname.includes('qrserver.com')
   ) {
     return;
   }

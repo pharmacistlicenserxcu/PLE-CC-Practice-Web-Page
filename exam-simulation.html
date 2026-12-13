@@ -983,25 +983,38 @@
       border-color: var(--primary);
       transform: translateX(-2px);
     }
+    @keyframes stChatSlideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
     .st-chat-drawer {
       position: fixed;
-      bottom: 84px;
-      right: 24px;
-      width: 440px;
-      max-width: calc(100vw - 32px);
-      height: 580px;
-      max-height: calc(100vh - 110px);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: auto;
+      width: min(500px, 44vw);
+      max-width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
       overflow: hidden;
       min-width: 320px;
-      min-height: 340px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 40px -8px rgba(0,0,0,0.3);
-      z-index: 9998;
+      background: var(--surface, #ffffff);
+      border: none;
+      border-left: 1px solid var(--border, #e2e8f0);
+      border-radius: 0;
+      box-shadow: -8px 0 32px rgba(15, 23, 42, 0.16);
+      z-index: 99998;
       display: none;
       flex-direction: column;
-      animation: previewPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: width 0.2s ease;
+      animation: stChatSlideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .st-chat-drawer.dragging {
       user-select: none;
@@ -1014,12 +1027,18 @@
       transition: none !important;
     }
     .st-chat-drawer.maximized {
-      width: min(780px, calc(100vw - 32px)) !important;
-      height: calc(100vh - 100px) !important;
-      max-width: 95vw !important;
-      max-height: calc(100vh - 100px) !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: auto !important;
+      width: min(820px, 72vw) !important;
+      height: 100vh !important;
+      max-width: 100vw !important;
+      max-height: 100vh !important;
+      border-radius: 0 !important;
     }
-    .st-chat-drawer.maximized .st-chat-resizer {
+    .st-chat-drawer .st-chat-resizer,
+    .st-chat-drawer .st-chat-drag-indicator {
       display: none !important;
     }
     /* 8-Direction Resizers */
@@ -1704,7 +1723,7 @@
         background: rgba(15, 23, 42, 0.45);
         backdrop-filter: blur(2px);
         -webkit-backdrop-filter: blur(2px);
-        z-index: 10001;
+        z-index: 99997;
         display: none;
       }
 
@@ -1715,16 +1734,16 @@
         top: auto !important;
         width: 100% !important;
         max-width: 100vw !important;
-        height: 72vh !important;
+        height: 85vh !important;
         max-height: 94vh !important;
         min-height: 200px !important;
-        border-radius: 20px 20px 0 0 !important;
+        border-radius: 16px 16px 0 0 !important;
         border-bottom: none !important;
         border-left: none !important;
         border-right: none !important;
         box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.28) !important;
         animation: mobileSheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        z-index: 10002 !important;
+        z-index: 99998 !important;
         margin: 0 !important;
         box-sizing: border-box !important;
       }
@@ -1735,9 +1754,9 @@
         bottom: 0 !important;
         width: 100% !important;
         max-width: 100vw !important;
-        height: 96vh !important;
+        height: 100vh !important;
         max-height: 100dvh !important;
-        border-radius: 20px 20px 0 0 !important;
+        border-radius: 0 !important;
         margin: 0 !important;
       }
 
@@ -14867,13 +14886,27 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
         const drawer = document.getElementById('station-chat-drawer');
         const backdrop = document.getElementById('st-chat-backdrop');
         if (drawer) {
+          drawer.style.left = '';
+          drawer.style.top = '';
+          drawer.style.right = '';
+          drawer.style.bottom = '';
+          drawer.style.width = '';
+          drawer.style.height = '';
+          drawer.classList.remove('dragging', 'resizing');
           drawer.style.display = this.isOpen ? 'flex' : 'none';
           if (backdrop) {
-            backdrop.style.display = (this.isOpen && window.innerWidth <= 768) ? 'block' : 'none';
+            backdrop.style.display = (this.isOpen && window.innerWidth <= 1023) ? 'block' : 'none';
           }
           if (this.isOpen) {
-            initStationChatDragAndResize();
-            applyStoredStationChatLayout();
+            if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
+              window.StationDocViewer.close();
+            }
+            if (window.Scratchpad && typeof window.Scratchpad.close === 'function') {
+              window.Scratchpad.close();
+            }
+            if (window.innerWidth <= 1023 && typeof setupMobileChatDrag === 'function') {
+              setupMobileChatDrag();
+            }
             this.resetUnread();
             this.setAIRole(this.aiRole);
             this.updateAIToggleUI();
@@ -14881,6 +14914,8 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
             if (input) input.focus();
             const container = document.getElementById('station-chat-messages');
             if (container) container.scrollTop = container.scrollHeight;
+          } else {
+            if (backdrop) backdrop.style.display = 'none';
           }
         }
       },
@@ -15192,7 +15227,7 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
       closeUnifiedExamToolsMenu();
       const drawer = document.getElementById('station-chat-drawer');
       const isVisible = StationChatController.isOpen && drawer && drawer.style.display !== 'none';
-      if (!isVisible && window.innerWidth <= 1024) {
+      if (!isVisible) {
         if (window.StationDocViewer && typeof window.StationDocViewer.close === 'function') window.StationDocViewer.close();
         if (window.Scratchpad && typeof window.Scratchpad.close === 'function') window.Scratchpad.close();
       }
@@ -15343,17 +15378,28 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
       if (!drawer) return;
       const isMax = drawer.classList.toggle('maximized');
       if (btn) btn.textContent = isMax ? '🗗' : '⛶';
-      if (!isMax) {
-        applyStoredStationChatLayout();
-      }
+      drawer.style.left = '';
+      drawer.style.top = '';
+      drawer.style.right = '';
+      drawer.style.bottom = '';
+      drawer.style.width = '';
+      drawer.style.height = '';
       const container = document.getElementById('station-chat-messages');
       if (container) container.scrollTop = container.scrollHeight;
     }
 
-    // ─── Station Chat Drag & Resize Controller (Scratchpad-style) ───
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && typeof StationChatController !== 'undefined' && StationChatController.isOpen) {
+        StationChatController.toggleDrawer();
+      }
+    });
+
+    // ─── Station Chat Drag & Resize Controller (Disabled in docked side-drawer mode) ───
     const ST_CHAT_LAYOUT_KEY = 'ple_ospe_station_chat_layout_v2';
 
     function initStationChatDragAndResize() {
+      applyStoredStationChatLayout();
+      return;
       const drawer = document.getElementById('station-chat-drawer');
       const header = document.getElementById('st-chat-header');
       if (!drawer || !header) return;
@@ -15543,8 +15589,16 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
     }
 
     function applyStoredStationChatLayout() {
-      if (window.innerWidth <= 768) return;
       const drawer = document.getElementById('station-chat-drawer');
+      if (!drawer) return;
+      drawer.style.left = '';
+      drawer.style.top = '';
+      drawer.style.right = '';
+      drawer.style.bottom = '';
+      drawer.style.width = '';
+      drawer.style.height = '';
+      return;
+      if (window.innerWidth <= 768) return;
       if (!drawer || drawer.classList.contains('maximized')) return;
 
       try {

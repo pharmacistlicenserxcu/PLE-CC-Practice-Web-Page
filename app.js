@@ -6004,12 +6004,10 @@ const StationDocViewer = (function() {
   function open(index = 0) {
     ensureDomElements();
     if (_attachments.length === 0) return;
-    if (window.innerWidth <= 1024) {
-      if (window.Scratchpad && typeof window.Scratchpad.close === 'function') window.Scratchpad.close();
-      const chatDrawer = document.getElementById('station-chat-drawer');
-      if (chatDrawer && chatDrawer.style.display === 'flex' && typeof window.toggleStationChatDrawer === 'function') {
-        window.toggleStationChatDrawer();
-      }
+    if (window.Scratchpad && typeof window.Scratchpad.close === 'function') window.Scratchpad.close();
+    const chatDrawer = document.getElementById('station-chat-drawer');
+    if (chatDrawer && chatDrawer.style.display !== 'none' && typeof window.toggleStationChatDrawer === 'function') {
+      window.toggleStationChatDrawer();
     }
     _currentIndex = Math.max(0, Math.min(index, _attachments.length - 1));
     _isOpen = true;
@@ -6166,6 +6164,8 @@ if (typeof window !== 'undefined') {
       if (spPanel) spPanel.classList.toggle('timer-warning-urgent', isUrgent);
       const docDrawer = document.getElementById('station-doc-viewer-drawer');
       if (docDrawer) docDrawer.classList.toggle('timer-warning-urgent', isUrgent);
+      const chatDrawer = document.getElementById('station-chat-drawer');
+      if (chatDrawer) chatDrawer.classList.toggle('timer-warning-urgent', isUrgent);
     },
     clear() {
       ['sp-mini-timer', 'doc-drawer-mini-timer'].forEach(id => {
@@ -6179,6 +6179,8 @@ if (typeof window !== 'undefined') {
       if (spPanel) spPanel.classList.remove('timer-warning-urgent');
       const docDrawer = document.getElementById('station-doc-viewer-drawer');
       if (docDrawer) docDrawer.classList.remove('timer-warning-urgent');
+      const chatDrawer = document.getElementById('station-chat-drawer');
+      if (chatDrawer) chatDrawer.classList.remove('timer-warning-urgent');
     }
   };
 }

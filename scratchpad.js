@@ -470,12 +470,20 @@
           self.resizeCanvas(true);
         }
       });
+
+      // Escape key closes docked Scratchpad drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && self.isOpen) {
+          self.close();
+        }
+      });
     },
 
     /**
-     * Setup Header Drag-to-Move floating window
+     * Setup Header Drag-to-Move floating window (disabled in docked side-drawer mode)
      */
     setupHeaderDrag: function () {
+      return;
       const self = this;
       const header = this.dom.panel.querySelector('#sp-header');
       const panel = this.dom.panel;
@@ -555,6 +563,7 @@
      * Setup 8-Direction Dynamic Resizer Handles
      */
     setupResizers: function () {
+      return;
       const self = this;
       const panel = this.dom.panel;
       const resizers = panel.querySelectorAll('.sp-resizer');
@@ -1441,6 +1450,17 @@
      * Apply stored custom layout to panel
      */
     applyStoredLayout: function () {
+      const panel = this.dom && this.dom.panel;
+      if (!panel) return;
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.right = '';
+      panel.style.bottom = '';
+      panel.style.width = '';
+      panel.style.height = '';
+      return;
+    },
+    _unusedLegacyLayout: function () {
       if (window.innerWidth <= 768) return;
       const layout = this.loadCustomLayout();
       if (!layout) return;
@@ -1512,14 +1532,12 @@
     open: function (stationKey, stationLabel, initialTab) {
       if (!this.initialized) this.init();
 
-      if (window.innerWidth <= 1024) {
-        if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
-          window.StationDocViewer.close();
-        }
-        const chatDrawer = document.getElementById('station-chat-drawer');
-        if (chatDrawer && chatDrawer.style.display === 'flex' && typeof window.toggleStationChatDrawer === 'function') {
-          window.toggleStationChatDrawer();
-        }
+      if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
+        window.StationDocViewer.close();
+      }
+      const chatDrawer = document.getElementById('station-chat-drawer');
+      if (chatDrawer && chatDrawer.style.display !== 'none' && typeof window.toggleStationChatDrawer === 'function') {
+        window.toggleStationChatDrawer();
       }
 
       if (this._resizeTimer) {
@@ -1568,6 +1586,11 @@
           }
         }
       }, 60);
+      setTimeout(() => {
+        if (this.isOpen && !this.isMinimized && (this.activeTab === 'draw' || this.activeTab === 'label')) {
+          this.resizeCanvas(true);
+        }
+      }, 300);
     },
 
     /**
@@ -1635,7 +1658,7 @@
         if (this.activeTab === 'draw' || this.activeTab === 'label') {
           this.resizeCanvas(true);
         }
-      }, 150);
+      }, 240);
     },
 
     /**

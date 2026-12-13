@@ -1694,31 +1694,26 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
       const drawer = document.getElementById('station-chat-drawer');
       const backdrop = document.getElementById('st-chat-backdrop');
       if (drawer) {
+        drawer.style.left = '';
+        drawer.style.top = '';
+        drawer.style.right = '';
+        drawer.style.bottom = '';
+        drawer.style.width = '';
+        drawer.style.height = '';
+        drawer.classList.remove('dragging', 'resizing');
         drawer.style.display = this.isOpen ? 'flex' : 'none';
         if (backdrop) {
-          backdrop.style.display = (this.isOpen && window.innerWidth <= 768) ? 'block' : 'none';
+          backdrop.style.display = (this.isOpen && window.innerWidth <= 1023) ? 'block' : 'none';
         }
         if (this.isOpen) {
-          if (window.innerWidth <= 1024) {
-            if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
-              window.StationDocViewer.close();
-            }
-            if (window.Scratchpad && typeof window.Scratchpad.close === 'function') {
-              window.Scratchpad.close();
-            }
+          if (window.StationDocViewer && typeof window.StationDocViewer.isOpen === 'function' && window.StationDocViewer.isOpen()) {
+            window.StationDocViewer.close();
           }
-          if (window.innerWidth <= 768) {
-            drawer.style.left = '';
-            drawer.style.top = '';
-            drawer.style.right = '';
-            drawer.style.bottom = '';
-            drawer.style.width = '';
-            drawer.style.height = '';
-            drawer.classList.remove('dragging', 'resizing');
+          if (window.Scratchpad && typeof window.Scratchpad.close === 'function') {
+            window.Scratchpad.close();
+          }
+          if (window.innerWidth <= 1023) {
             setupMobileChatDrag();
-          } else {
-            initStationChatDragAndResize();
-            applyStoredStationChatLayout();
           }
           this.resetUnread();
           this.setAIRole(this.aiRole);
@@ -2034,12 +2029,23 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
     drawer.style.width = '';
     drawer.style.height = '';
 
-    if (!isMax && window.innerWidth > 768) {
-      applyStoredStationChatLayout();
+    if (drawer) {
+      drawer.style.left = '';
+      drawer.style.top = '';
+      drawer.style.right = '';
+      drawer.style.bottom = '';
+      drawer.style.width = '';
+      drawer.style.height = '';
     }
     const container = document.getElementById('station-chat-messages');
     if (container) container.scrollTop = container.scrollHeight;
   };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && StationChatController.isOpen) {
+      StationChatController.toggleDrawer();
+    }
+  });
 
   window.openDrugLabelZoomModal = function (msgId) {
     const img = document.getElementById('img_' + msgId);
@@ -2077,6 +2083,8 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
   const ST_CHAT_LAYOUT_KEY = 'ple_ospe_station_chat_layout_v2';
 
   function initStationChatDragAndResize() {
+    applyStoredStationChatLayout();
+    return;
     const drawer = document.getElementById('station-chat-drawer');
     const header = document.getElementById('st-chat-header');
     if (!drawer || !header) return;
@@ -2222,8 +2230,16 @@ ${caseContext || '(ยังไม่มีข้อมูลเคส)'}
   }
 
   function applyStoredStationChatLayout() {
-    if (window.innerWidth <= 768) return;
     const drawer = document.getElementById('station-chat-drawer');
+    if (!drawer) return;
+    drawer.style.left = '';
+    drawer.style.top = '';
+    drawer.style.right = '';
+    drawer.style.bottom = '';
+    drawer.style.width = '';
+    drawer.style.height = '';
+    return;
+    if (window.innerWidth <= 768) return;
     if (!drawer || drawer.classList.contains('maximized')) return;
 
     try {
